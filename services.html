@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html class="light" dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>خدمات الإشراف الأكاديمي - المنصة</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111418] dark:text-white transition-colors duration-300">
+<div class="flex min-h-screen">
+    <!-- Sidebar (Right) -->
+    <aside class="w-72 bg-white dark:bg-[#1a2632] border-l border-[#dbe0e6] dark:border-slate-700 flex flex-col h-screen sticky top-0">
+        <div class="p-6 flex flex-col h-full">
+            <!-- User Profile Header -->
+            <div class="flex items-center gap-3 mb-10">
+                <div class="size-12 rounded-full bg-cover bg-center border-2 border-primary/20" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCk_Js6RVPD-VjTCYNDlo5Pzgq2yUpyaNhmNQ-cRlqGLK4ZFTm4xehvpXx98zoyoQkEg9I-n6dEqe8tqNCQlDJoQbX2aWrtghkcaZnKpHIn_j8-lvQjW0xNaYHTvjaBU39cnWmXiWXw5wZ26lwEm7AgpG1DXTR4gDkLZ2yMQjnrwyRMINHEO5mUJQoRXPkOScOcJwQ-5CWxzm6__ycuZHdXdjZH2PWs7eSROYKVNMdUWZR_bqMoillAT0e3sOqcPQTtt8mu4oaWTyI");'></div>
+                <div class="flex flex-col">
+                    <h1 class="text-[#111418] dark:text-white text-base font-bold leading-none">نظام الإشراف الأكاديمي</h1>
+                    <p class="text-[#617589] dark:text-slate-400 text-xs mt-1">طالب امتياز</p>
+                </div>
+            </div>
+            <!-- Navigation Links -->
+            <nav class="flex flex-col gap-2 flex-grow">
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all" href="#">
+                    <span class="material-symbols-outlined text-xl">dashboard</span>
+                    <span class="text-sm font-medium">لوحة التحكم</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white shadow-lg shadow-primary/20 transition-all" href="#">
+                    <span class="material-symbols-outlined text-xl">medical_services</span>
+                    <span class="text-sm font-medium">الخدمات المتاحة</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all" href="#">
+                    <span class="material-symbols-outlined text-xl">description</span>
+                    <span class="text-sm font-medium">طلباتي</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all" href="#">
+                    <span class="material-symbols-outlined text-xl">payments</span>
+                    <span class="text-sm font-medium">المدفوعات</span>
+                </a>
+                <div class="my-4 border-t border-[#f0f2f4] dark:border-slate-700"></div>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all" href="#">
+                    <span class="material-symbols-outlined text-xl">help</span>
+                    <span class="text-sm font-medium">المساعدة والدعم</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all" href="#">
+                    <span class="material-symbols-outlined text-xl">settings</span>
+                    <span class="text-sm font-medium">الإعدادات</span>
+                </a>
+            </nav>
+            <!-- Logout -->
+            <button class="flex items-center gap-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 transition-all mt-auto">
+                <span class="material-symbols-outlined text-xl">logout</span>
+                <span class="text-sm font-medium">تسجيل الخروج</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col max-w-full overflow-hidden">
+        <!-- Header / Top Nav -->
+        <header class="flex items-center justify-between px-8 py-4 bg-white dark:bg-[#1a2632] border-b border-[#f0f2f4] dark:border-slate-700 sticky top-0 z-10">
+            <div class="flex items-center gap-6">
+                <h2 class="text-[#111418] dark:text-white text-xl font-bold tracking-tight">خدمات الإشراف الأكاديمي</h2>
+            </div>
+            <div class="flex items-center gap-3">
+                <button class="size-10 flex items-center justify-center rounded-lg bg-[#f0f2f4] dark:bg-slate-800 text-[#111418] dark:text-white hover:bg-primary/10 transition-colors">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                <div class="h-6 w-px bg-[#dbe0e6] dark:bg-slate-700 mx-2"></div>
+                <button class="flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-[#f0f2f4] dark:hover:bg-slate-800 transition-colors">
+                    <div class="size-8 rounded-full bg-primary flex items-center justify-center text-white font-bold text-xs">م</div>
+                    <span class="text-sm font-medium hidden md:inline">محمد الهاشمي</span>
+                    <span class="material-symbols-outlined text-sm">expand_more</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="p-8 space-y-10">
+            <!-- Hero Section -->
+            <section class="bg-gradient-to-br from-primary/5 to-primary/10 dark:from-primary/10 dark:to-primary/20 rounded-2xl p-10 border border-primary/20">
+                <div class="max-w-3xl">
+                    <h1 class="text-3xl font-bold text-[#111418] dark:text-white mb-4">
+                        🩺 خدمات الإشراف الأكاديمي المتاحة
+                    </h1>
+                    <p class="text-[#617589] dark:text-slate-300 text-lg leading-relaxed mb-6">
+                        نوفر خدمات الإشراف الأكاديمي لطلاب الامتياز في التخصصات الطبية والصحية، مع نظام رقمي يضمن الشفافية، سرعة الإجراءات، وعدم الدفع إلا بعد الموافقة الإدارية.
+                    </p>
+                    <button class="px-6 py-3 bg-primary text-white rounded-xl font-bold text-sm hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all flex items-center gap-2">
+                        <span class="material-symbols-outlined">description</span>
+                        ابدأ تقديم طلب إشراف
+                    </button>
+                </div>
+            </section>
+
+            <!-- التخصصات المتاحة -->
+            <section>
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-[#111418] dark:text-white mb-2">التخصصات التي تدعمها المنصة</h2>
+                    <p class="text-[#617589] dark:text-slate-400">اختر التخصص المناسب لبدء رحلتك في الإشراف الأكاديمي</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- طب بشري -->
+                    <div class="bg-white dark:bg-[#1a2632] rounded-xl border border-[#dbe0e6] dark:border-slate-700 p-6 hover:shadow-lg hover:border-primary/30 transition-all">
+                        <div class="flex items-start gap-3 mb-4">
+                            <div class="p-3 bg-red-50 dark:bg-red-900/20 rounded-lg">
+                                <span class="text-3xl">🫀</span>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-lg font-bold text-[#111418] dark:text-white mb-1">طب بشري</h3>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-start gap-2 text-sm">
+                                <span class="material-symbols-outlined text-green-500 text-base mt-0.5">check_circle</span>
+                                <span class="text-[#617589] dark:text-slate-400">إشراف أكاديمي كامل</span>
+                            </div>
+                            <div class="flex items-start gap-2 text-sm">
+                                <span class="material-symbols-outlined text-green-500 text-base mt-0.5">check_circle</span>
+                                <span class="text-[#617589] dark:text-slate-400">خطط تدريب معتمدة</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#f9fafb] dark:bg-slate-800/50 rounded-lg p-4 mb-4">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-xs text-[#617589] dark:text-slate-400 font-medium">مدة الإشراف:</span>
+                                <span class="text-sm font-bold text-primary">12 شهر</span>
+                            </div>
+                            <div>
+                                <span class="text-xs text-[#617589] dark:text-slate-400 font-medium block mb-2">جهة التدريب:</span>
+                                <div class="flex gap-2">
+                                    <span class="px-3 py-1 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 text-xs rounded-full font-medium">حكومي</span>
+                                    <span class="px-3 py-1 bg-purple-50 dark:bg-purple-900/20 text-purple-700 dark:text-purple-400 text-xs rounded-full font-medium">خاص</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="w-full px-4 py-3 bg-primary/10 text-primary rounded-lg font-bold text-sm hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-base">arrow_back</span>
+                            تقديم طلب طب بشري
+                        </button>
+                    </div>
+
+                    <!-- طب الأسنان -->
+                    <div class="bg-white dark:bg-[#1a2632] rounded-xl border border-[#dbe0e6] dark:border-slate-700 p-6 hover:shadow-lg hover:border-primary/30 transition-all">
+                        <div class="flex items-start gap-3 mb-4">
+                            <div class="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                                <span class="text-3xl">🦷</span>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-lg font-bold text-[#111418] dark:text-white mb-1">طب الأسنان</h3>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-start gap-2 text-sm">
+                                <span class="material-symbols-outlined text-green-500 text-base mt-0.5">check_circle</span>
+                                <span class="text-[#617589] dark:text-slate-400">إشراف أكاديمي</span>
+                            </div>
+                            <div class="flex items-start gap-2 text-sm">
+                                <span class="material-symbols-outlined text-green-500 text-base mt-0.5">check_circle</span>
+                                <span class="text-[#617589] dark:text-slate-400">متابعة التدريب السريري</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#f9fafb] dark:bg-slate-800/50 rounded-lg p-4 mb-4">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-xs text-[#617589] dark:text-slate-400 font-medium">مدة الإشراف:</span>
+                                <span class="text-sm font-bold text-primary">12 شهر</span>
+                            </div>
+                            <div>
+                                <span class="text-xs text-[#617589] dark:text-slate-400 font-medium block mb-2">جهة التدريب:</span>
+                                <div class="flex gap-2">
+                                    <span class="px-3 py-1 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 text-xs rounded-full font-medium">حكومي</span>
+                                    <span class="px-3 py-1 bg-purple-50 dark:bg-purple-900/20 text-purple-700 dark:text-purple-400 text-xs rounded-full font-medium">خاص</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="w-full px-4 py-3 bg-primary/10 text-primary rounded-lg font-bold text-sm hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-base">arrow_back</span>
+                            تقديم طلب طب الأسنان
+                        </button>
+                    </div>
+
+                    <!-- الصيدلة -->
+                    <div class="bg-white dark:bg-[#1a2632] rounded-xl border border-[#dbe0e6] dark:border-slate-700 p-6 hover:shadow-lg hover:border-primary/30 transition-all">
+                        <div class="flex items-start gap-3 mb-4">
+                            <div class="p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                                <span class="text-3xl">💊</span>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-lg font-bold text-[#111418] dark:text-white mb-1">الصيدلة</h3>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-start gap-2 text-sm">
+                                <span class="material-symbols-outlined text-green-500 text-base mt-0.5">check_circle</span>
+                                <span class="text-[#617589] dark:text-slate-400">إشراف أكاديمي</span>
+                            </div>
+                            <div class="flex items-start gap-2 text-sm">
+                                <span class="material-symbols-outlined text-green-500 text-base mt-0.5">check_circle</span>
+                                <span class="text-[#617589] dark:text-slate-400">متابعة التدريب العملي</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#f9fafb] dark:bg-slate-800/50 rounded-lg p-4 mb-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-[#617589] dark:text-slate-400 font-medium">مدة الإشراف:</span>
+                                <span class="text-sm font-bold text-primary">12 شهر</span>
+                            </div>
+                        </div>
+
+                        <button class="w-full px-4 py-3 bg-primary/10 text-primary rounded-lg font-bold text-sm hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2 mt-[52px]">
+                            <span class="material-symbols-outlined text-base">arrow_back</span>
+                            تقديم طلب صيدلة
+                        </button>
+                    </div>
+
+                    <!-- التمريض -->
+                    <div class="bg-white dark:bg-[#1a2632] rounded-xl border border-[#dbe0e6] dark:border-slate-700 p-6 hover:shadow-lg hover:border-primary/30 transition-all">
+                        <div class="flex items-start gap-3 mb-4">
+                            <div class="p-3 bg-pink-50 dark:bg-pink-900/20 rounded-lg">
+                                <span class="text-3xl">👩‍⚕️</span>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-lg font-bold text-[#111418] dark:text-white mb-1">التمريض</h3>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-start gap-2 text-sm">
+                                <span class="material-symbols-outlined text-green-500 text-base mt-0.5">check_circle</span>
+                                <span class="text-[#617589] dark:text-slate-400">إشراف أكاديمي</span>
+                            </div>
+                            <div class="flex items-start gap-2 text-sm">
+                                <span class="material-symbols-outlined text-green-500 text-base mt-0.5">check_circle</span>
+                                <span class="text-[#617589] dark:text-slate-400">متابعة التدريب السريري</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#f9fafb] dark:bg-slate-800/50 rounded-lg p-4 mb-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-[#617589] dark:text-slate-400 font-medium">مدة الإشراف:</span>
+                                <span class="text-sm font-bold text-primary">12 شهر</span>
+                            </div>
+                        </div>
+
+                        <button class="w-full px-4 py-3 bg-primary/10 text-primary rounded-lg font-bold text-sm hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2 mt-[52px]">
+                            <span class="material-symbols-outlined text-base">arrow_back</span>
+                            تقديم طلب تمريض
+                        </button>
+                    </div>
+
+                    <!-- المختبرات الطبية -->
+                    <div class="bg-white dark:bg-[#1a2632] rounded-xl border border-[#dbe0e6] dark:border-slate-700 p-6 hover:shadow-lg hover:border-primary/30 transition-all">
+                        <div class="flex items-start gap-3 mb-4">
+                            <div class="p-3 bg-amber-50 dark:bg-amber-900/20 rounded-lg">
+                                <span class="text-3xl">🧪</span>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-lg font-bold text-[#111418] dark:text-white mb-1">المختبرات الطبية</h3>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-start gap-2 text-sm">
+                                <span class="material-symbols-outlined text-green-500 text-base mt-0.5">check_circle</span>
+                                <span class="text-[#617589] dark:text-slate-400">إشراف أكاديمي</span>
+                            </div>
+                            <div class="flex items-start gap-2 text-sm">
+                                <span class="material-symbols-outlined text-green-500 text-base mt-0.5">check_circle</span>
+                                <span class="text-[#617589] dark:text-slate-400">تقييمات دورية</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#f9fafb] dark:bg-slate-800/50 rounded-lg p-4 mb-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-[#617589] dark:text-slate-400 font-medium">مدة الإشراف:</span>
+                                <span class="text-sm font-bold text-primary">12 شهر</span>
+                            </div>
+                        </div>
+
+                        <button class="w-full px-4 py-3 bg-primary/10 text-primary rounded-lg font-bold text-sm hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2 mt-[52px]">
+                            <span class="material-symbols-outlined text-base">arrow_back</span>
+                            تقديم طلب مختبرات
+                        </button>
+                    </div>
+
+                    <!-- العلاج الطبيعي -->
+                    <div class="bg-white dark:bg-[#1a2632] rounded-xl border border-[#dbe0e6] dark:border-slate-700 p-6 hover:shadow-lg hover:border-primary/30 transition-all">
+                        <div class="flex items-start gap-3 mb-4">
+                            <div class="p-3 bg-teal-50 dark:bg-teal-900/20 rounded-lg">
+                                <span class="text-3xl">🦴</span>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-lg font-bold text-[#111418] dark:text-white mb-1">العلاج الطبيعي</h3>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-start gap-2 text-sm">
+                                <span class="material-symbols-outlined text-green-500 text-base mt-0.5">check_circle</span>
+                                <span class="text-[#617589] dark:text-slate-400">إشراف أكاديمي</span>
+                            </div>
+                            <div class="flex items-start gap-2 text-sm">
+                                <span class="material-symbols-outlined text-green-500 text-base mt-0.5">check_circle</span>
+                                <span class="text-[#617589] dark:text-slate-400">متابعة التدريب العملي</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#f9fafb] dark:bg-slate-800/50 rounded-lg p-4 mb-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-[#617589] dark:text-slate-400 font-medium">مدة الإشراف:</span>
+                                <span class="text-sm font-bold text-primary">12 شهر</span>
+                            </div>
+                        </div>
+
+                        <button class="w-full px-4 py-3 bg-primary/10 text-primary rounded-lg font-bold text-sm hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2 mt-[52px]">
+                            <span class="material-symbols-outlined text-base">arrow_back</span>
+                            تقديم طلب علاج طبيعي
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- شرح الخدمة -->
+            <section class="bg-white dark:bg-[#1a2632] rounded-xl border border-[#dbe0e6] dark:border-slate-700 p-8">
+                <h2 class="text-2xl font-bold text-[#111418] dark:text-white mb-6">ما الذي تتضمنه خدمة الإشراف الأكاديمي؟</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="flex gap-4">
+                        <div class="p-3 bg-primary/10 rounded-lg h-fit">
+                            <span class="material-symbols-outlined text-primary">fact_check</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-[#111418] dark:text-white mb-1">مراجعة المستندات</h3>
+                            <p class="text-sm text-[#617589] dark:text-slate-400">فحص وتدقيق جميع المستندات المطلوبة</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="p-3 bg-primary/10 rounded-lg h-fit">
+                            <span class="material-symbols-outlined text-primary">track_changes</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-[#111418] dark:text-white mb-1">متابعة حالة الطلب</h3>
+                            <p class="text-sm text-[#617589] dark:text-slate-400">تحديثات فورية عن حالة طلبك</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="p-3 bg-primary/10 rounded-lg h-fit">
+                            <span class="material-symbols-outlined text-primary">description</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-[#111418] dark:text-white mb-1">إصدار خطاب الإشراف</h3>
+                            <p class="text-sm text-[#617589] dark:text-slate-400">خطاب إشراف معتمد ورسمي</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="p-3 bg-primary/10 rounded-lg h-fit">
+                            <span class="material-symbols-outlined text-primary">stars</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-[#111418] dark:text-white mb-1">متابعة التقييمات</h3>
+                            <p class="text-sm text-[#617589] dark:text-slate-400">تقييمات دورية لأداء التدريب</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="p-3 bg-primary/10 rounded-lg h-fit">
+                            <span class="material-symbols-outlined text-primary">notifications_active</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-[#111418] dark:text-white mb-1">تنبيهات تلقائية</h3>
+                            <p class="text-sm text-[#617589] dark:text-slate-400">إشعارات للمواعيد المهمة</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="p-3 bg-primary/10 rounded-lg h-fit">
+                            <span class="material-symbols-outlined text-primary">autorenew</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-[#111418] dark:text-white mb-1">إمكانية التجديد</h3>
+                            <p class="text-sm text-[#617589] dark:text-slate-400">تجديد سهل وسريع للإشراف</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- مدة الإشراف -->
+            <section class="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 rounded-xl p-8 border border-blue-200 dark:border-blue-800">
+                <div class="flex items-start gap-4">
+                    <div class="p-4 bg-white dark:bg-[#1a2632] rounded-xl shadow-sm">
+                        <span class="material-symbols-outlined text-primary text-4xl">schedule</span>
+                    </div>
+                    <div class="flex-1">
+                        <h2 class="text-2xl font-bold text-[#111418] dark:text-white mb-2">مدة الإشراف القياسية</h2>
+                        <p class="text-[#617589] dark:text-slate-300 text-lg">
+                            النظام يعتمد على إشراف سنوي مدته <span class="font-bold text-primary">12 شهر</span>، مع إمكانية التقسيط أو التجديد حسب التخصص والبرنامج التدريبي.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- المتطلبات الأساسية -->
+            <section class="bg-white dark:bg-[#1a2632] rounded-xl border border-[#dbe0e6] dark:border-slate-700 p-8">
+                <h2 class="text-2xl font-bold text-[#111418] dark:text-white mb-6">المتطلبات قبل تقديم الطلب</h2>
+                
+                <div class="space-y-4">
+                    <div class="flex items-start gap-3 p-4 bg-[#f9fafb] dark:bg-slate-800/50 rounded-lg">
+                        <span class="material-symbols-outlined text-green-500 text-2xl">check_circle</span>
+                        <div>
+                            <h4 class="font-bold text-[#111418] dark:text-white mb-1">إقامة أو فيزا سارية</h4>
+                            <p class="text-sm text-[#617589] dark:text-slate-400">يجب أن تكون الإقامة أو التأشيرة سارية المفعول</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3 p-4 bg-[#f9fafb] dark:bg-slate-800/50 rounded-lg">
+                        <span class="material-symbols-outlined text-green-500 text-2xl">check_circle</span>
+                        <div>
+                            <h4 class="font-bold text-[#111418] dark:text-white mb-1">تقرير Dataflow أو تعهد بإصداره</h4>
+                            <p class="text-sm text-[#617589] dark:text-slate-400">تقرير معتمد أو تعهد رسمي بإصداره</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3 p-4 bg-[#f9fafb] dark:bg-slate-800/50 rounded-lg">
+                        <span class="material-symbols-outlined text-green-500 text-2xl">check_circle</span>
+                        <div>
+                            <h4 class="font-bold text-[#111418] dark:text-white mb-1">شهادة جامعية أو إفادة مصدقة</h4>
+                            <p class="text-sm text-[#617589] dark:text-slate-400">شهادة التخرج أو إفادة رسمية من الجامعة</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3 p-4 bg-[#f9fafb] dark:bg-slate-800/50 rounded-lg">
+                        <span class="material-symbols-outlined text-green-500 text-2xl">check_circle</span>
+                        <div>
+                            <h4 class="font-bold text-[#111418] dark:text-white mb-1">جواز السفر</h4>
+                            <p class="text-sm text-[#617589] dark:text-slate-400">نسخة واضحة من جواز السفر الساري</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3 p-4 bg-[#f9fafb] dark:bg-slate-800/50 rounded-lg">
+                        <span class="material-symbols-outlined text-green-500 text-2xl">check_circle</span>
+                        <div>
+                            <h4 class="font-bold text-[#111418] dark:text-white mb-1">شهادة BLS (للتسجيل الجديد)</h4>
+                            <p class="text-sm text-[#617589] dark:text-slate-400">شهادة الإنعاش القلبي الرئوي الأساسي</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- سياسة الدفع -->
+            <section class="bg-gradient-to-br from-emerald-50 to-emerald-100 dark:from-emerald-900/20 dark:to-emerald-800/20 rounded-xl p-8 border border-emerald-200 dark:border-emerald-800">
+                <div class="flex items-start gap-4 mb-6">
+                    <div class="p-4 bg-white dark:bg-[#1a2632] rounded-xl shadow-sm">
+                        <span class="material-symbols-outlined text-emerald-600 text-4xl">payments</span>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-[#111418] dark:text-white mb-2">سياسة الدفع</h2>
+                        <p class="text-[#617589] dark:text-slate-300">نظام دفع آمن وشفاف يحمي حقوقك</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-start gap-3 bg-white dark:bg-[#1a2632] p-4 rounded-lg">
+                        <span class="material-symbols-outlined text-emerald-600 text-xl mt-0.5">verified</span>
+                        <p class="text-sm text-[#617589] dark:text-slate-300">
+                            <span class="font-bold text-[#111418] dark:text-white">لا يتم الدفع قبل الموافقة الإدارية</span>
+                        </p>
+                    </div>
+
+                    <div class="flex items-start gap-3 bg-white dark:bg-[#1a2632] p-4 rounded-lg">
+                        <span class="material-symbols-outlined text-emerald-600 text-xl mt-0.5">receipt</span>
+                        <p class="text-sm text-[#617589] dark:text-slate-300">
+                            <span class="font-bold text-[#111418] dark:text-white">تظهر الفاتورة فقط بعد قبول الطلب</span>
+                        </p>
+                    </div>
+
+                    <div class="flex items-start gap-3 bg-white dark:bg-[#1a2632] p-4 rounded-lg">
+                        <span class="material-symbols-outlined text-emerald-600 text-xl mt-0.5">credit_card</span>
+                        <p class="text-sm text-[#617589] dark:text-slate-300">
+                            <span class="font-bold text-[#111418] dark:text-white">يمكن التقسيط لبعض التخصصات</span>
+                        </p>
+                    </div>
+
+                    <div class="flex items-start gap-3 bg-white dark:bg-[#1a2632] p-4 rounded-lg">
+                        <span class="material-symbols-outlined text-emerald-600 text-xl mt-0.5">info</span>
+                        <p class="text-sm text-[#617589] dark:text-slate-300">
+                            <span class="font-bold text-[#111418] dark:text-white">بعض التخصصات تتطلب دفع كامل المدة</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- التجديد والمتابعة -->
+            <section class="bg-white dark:bg-[#1a2632] rounded-xl border border-[#dbe0e6] dark:border-slate-700 p-8">
+                <div class="flex items-start gap-4 mb-6">
+                    <div class="p-4 bg-primary/10 rounded-xl">
+                        <span class="material-symbols-outlined text-primary text-3xl">autorenew</span>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-[#111418] dark:text-white mb-2">نظام التجديد والمتابعة</h2>
+                        <p class="text-[#617589] dark:text-slate-400">نظام ذكي لتسهيل عملية التجديد</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center p-6 bg-[#f9fafb] dark:bg-slate-800/50 rounded-lg">
+                        <div class="inline-flex p-4 bg-primary/10 rounded-full mb-4">
+                            <span class="material-symbols-outlined text-primary text-3xl">notifications</span>
+                        </div>
+                        <h3 class="font-bold text-[#111418] dark:text-white mb-2">إشعار قبل الانتهاء</h3>
+                        <p class="text-sm text-[#617589] dark:text-slate-400">ستحصل على تنبيه قبل انتهاء فترة الإشراف</p>
+                    </div>
+
+                    <div class="text-center p-6 bg-[#f9fafb] dark:bg-slate-800/50 rounded-lg">
+                        <div class="inline-flex p-4 bg-primary/10 rounded-full mb-4">
+                            <span class="material-symbols-outlined text-primary text-3xl">add_circle</span>
+                        </div>
+                        <h3 class="font-bold text-[#111418] dark:text-white mb-2">تقديم طلب تجديد</h3>
+                        <p class="text-sm text-[#617589] dark:text-slate-400">إمكانية تقديم طلب التجديد بسهولة</p>
+                    </div>
+
+                    <div class="text-center p-6 bg-[#f9fafb] dark:bg-slate-800/50 rounded-lg">
+                        <div class="inline-flex p-4 bg-primary/10 rounded-full mb-4">
+                            <span class="material-symbols-outlined text-primary text-3xl">edit_note</span>
+                        </div>
+                        <h3 class="font-bold text-[#111418] dark:text-white mb-2">تعبئة تلقائية</h3>
+                        <p class="text-sm text-[#617589] dark:text-slate-400">البيانات السابقة تُعبأ تلقائيًا</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- الأسئلة الشائعة -->
+            <section class="bg-white dark:bg-[#1a2632] rounded-xl border border-[#dbe0e6] dark:border-slate-700 p-8">
+                <h2 class="text-2xl font-bold text-[#111418] dark:text-white mb-6">أسئلة سريعة مرتبطة بالخدمات</h2>
+                
+                <div class="space-y-4">
+                    <div class="p-5 bg-[#f9fafb] dark:bg-slate-800/50 rounded-lg border-r-4 border-primary">
+                        <h3 class="font-bold text-[#111418] dark:text-white mb-2 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary">help</span>
+                            هل يمكنني التقديم بدون جميع المستندات؟
+                        </h3>
+                        <p class="text-sm text-[#617589] dark:text-slate-400 mr-8">
+                            يمكن التقديم، وقد يتم طلب تعديل لاحقًا.
+                        </p>
+                    </div>
+
+                    <div class="p-5 bg-[#f9fafb] dark:bg-slate-800/50 rounded-lg border-r-4 border-primary">
+                        <h3 class="font-bold text-[#111418] dark:text-white mb-2 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary">help</span>
+                            هل يمكن تغيير جهة التدريب؟
+                        </h3>
+                        <p class="text-sm text-[#617589] dark:text-slate-400 mr-8">
+                            حسب موافقة الإدارة والبرنامج التدريبي.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- الدعم والاستفسارات -->
+            <section class="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 rounded-xl p-8 border border-purple-200 dark:border-purple-800">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-[#111418] dark:text-white mb-2">تحتاج مساعدة في اختيار الخدمة؟</h2>
+                    <p class="text-[#617589] dark:text-slate-300">فريق الدعم متاح لمساعدتك في أي وقت</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <a href="#" class="flex items-center gap-3 p-5 bg-white dark:bg-[#1a2632] rounded-lg hover:shadow-lg transition-all">
+                        <div class="p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                            <span class="material-symbols-outlined text-green-600 text-2xl">chat</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-[#111418] dark:text-white text-sm">واتساب</h3>
+                            <p class="text-xs text-[#617589] dark:text-slate-400">تواصل معنا مباشرة</p>
+                        </div>
+                    </a>
+
+                    <a href="#" class="flex items-center gap-3 p-5 bg-white dark:bg-[#1a2632] rounded-lg hover:shadow-lg transition-all">
+                        <div class="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                            <span class="material-symbols-outlined text-blue-600 text-2xl">email</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-[#111418] dark:text-white text-sm">بريد إلكتروني</h3>
+                            <p class="text-xs text-[#617589] dark:text-slate-400">أرسل استفسارك</p>
+                        </div>
+                    </a>
+
+                    <a href="#" class="flex items-center gap-3 p-5 bg-white dark:bg-[#1a2632] rounded-lg hover:shadow-lg transition-all">
+                        <div class="p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
+                            <span class="material-symbols-outlined text-purple-600 text-2xl">support_agent</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-[#111418] dark:text-white text-sm">دعم فني</h3>
+                            <p class="text-xs text-[#617589] dark:text-slate-400">مساعدة تقنية</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="text-center mt-6">
+                    <button class="px-8 py-3 bg-primary text-white rounded-xl font-bold text-sm hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all">
+                        تواصل مع الدعم
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-auto p-8 text-center text-xs text-[#617589] dark:text-slate-500 border-t border-[#f0f2f4] dark:border-slate-800">
+            © 2023 منصة الإشراف الأكاديمي. جميع الحقوق محفوظة.
+        </footer>
+    </main>
+</div>
+</body>
+</html>

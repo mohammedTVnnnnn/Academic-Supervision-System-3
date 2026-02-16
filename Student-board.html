@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>لوحة تحكم الطالب - الحالة والتقدم</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&amp;family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Cairo", "Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Cairo', 'Public Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200">
+<div class="flex h-screen overflow-hidden">
+<!-- Side Navigation (Right Side for RTL) -->
+<aside class="w-72 bg-white dark:bg-[#1a242f] border-l border-[#dbe0e6] dark:border-[#2d3a4a] flex flex-col h-full">
+<div class="p-6 flex flex-col gap-8 h-full">
+<!-- Platform Identity -->
+<div class="flex items-center gap-3">
+<div class="bg-primary p-2 rounded-lg text-white">
+<span class="material-symbols-outlined">school</span>
+</div>
+<h2 class="text-lg font-bold tracking-tight">منصة الإشراف</h2>
+</div>
+<!-- User Profile Summary -->
+<div class="flex items-center gap-3 p-3 bg-primary/5 dark:bg-primary/10 rounded-xl">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12" data-alt="Student profile picture in circular frame" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuChfBUGIOnn4L4GOywFrMvdbGAtQBYPIeyPgMmV-Q4Ha4fmIeUnXKrhobQSraqUXR82yYu1Qmrt-GHo0YSqSHfPv35UvBAB2OVNODehNPjhRHhednr2YGc_liDq56by90Bqytim_U20ira1oJMr--ZptDYuGkN07JA-DCQr5eDopLcle78lf2WoLv3XTF1_S2yLLXpnc5ls3E-7AADQQdeLiqoJ27ZS_PuOjOHtqroNekrugwtXM16ygZScZi2w0ES7ng07puOOXK0");'></div>
+<div class="flex flex-col">
+<h3 class="text-sm font-bold">أحمد محمد</h3>
+<p class="text-[#617589] dark:text-gray-400 text-xs">طالب دراسات عليا</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-2 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white" href="Student-board.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium">لوحة التحكم</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="my-requests.html">
+<span class="material-symbols-outlined">description</span>
+<span class="font-medium">طلباتي</span>
+</a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="invoices.html">
+                    <span class="material-symbols-outlined">receipt_long</span>
+                    <span class="font-medium">فواتيري</span>
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="profile.html">
+<span class="material-symbols-outlined">person</span>
+<span class="font-medium">الملف الشخصي</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="support.html">
+<span class="material-symbols-outlined">support_agent</span>
+<span class="font-medium">الدعم الفني</span>
+</a>
+</nav>
+<!-- Logout -->
+<div class="pt-4 border-t border-gray-100 dark:border-gray-800">
+<button class="flex items-center gap-3 px-4 py-3 w-full text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-xl transition-colors">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-medium">تسجيل الخروج</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-y-auto">
+<!-- Top Header -->
+<header class="h-16 border-b border-[#dbe0e6] dark:border-[#2d3a4a] bg-white/80 dark:bg-[#1a242f]/80 backdrop-blur-md px-8 flex items-center justify-between sticky top-0 z-10">
+<h1 class="text-xl font-bold">مرحباً بك، أحمد</h1>
+<div class="flex items-center gap-4">
+<button class="size-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full"></span>
+</button>
+<button class="size-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<div class="p-8 max-w-5xl mx-auto w-full">
+<!-- Section Header -->
+<div class="mb-8">
+<h2 class="text-2xl font-bold tracking-tight">حالة طلب الإشراف الحالي</h2>
+<p class="text-[#617589] dark:text-gray-400">تتبع تقدم طلبك للأطروحة العلمية والخطوات القادمة</p>
+</div>
+<!-- Horizontal Stepper -->
+<div class="bg-white dark:bg-[#1a242f] p-8 rounded-xl border border-[#dbe0e6] dark:border-[#2d3a4a] mb-8">
+<div class="flex items-center justify-between relative">
+<!-- Connecting Lines -->
+<div class="absolute top-5 left-0 right-0 h-0.5 bg-gray-200 dark:bg-gray-700 -z-0 mx-10"></div>
+<div class="absolute top-5 right-0 h-0.5 bg-primary -z-0 mx-10 w-[50%]"></div>
+<!-- Step 1: Completed -->
+<div class="flex flex-col items-center gap-3 relative z-10 bg-white dark:bg-[#1a242f] px-4">
+<div class="size-10 rounded-full bg-primary text-white flex items-center justify-center ring-4 ring-white dark:ring-[#1a242f]">
+<span class="material-symbols-outlined text-sm">check</span>
+</div>
+<div class="text-center">
+<p class="text-sm font-bold">تم التقديم</p>
+<p class="text-[10px] text-gray-500">12 أكتوبر 2023</p>
+</div>
+</div>
+<!-- Step 2: Completed -->
+<div class="flex flex-col items-center gap-3 relative z-10 bg-white dark:bg-[#1a242f] px-4">
+<div class="size-10 rounded-full bg-primary text-white flex items-center justify-center ring-4 ring-white dark:ring-[#1a242f]">
+<span class="material-symbols-outlined text-sm">check</span>
+</div>
+<div class="text-center">
+<p class="text-sm font-bold">قيد المراجعة</p>
+<p class="text-[10px] text-gray-500">15 أكتوبر 2023</p>
+</div>
+</div>
+<!-- Step 3: Current -->
+<div class="flex flex-col items-center gap-3 relative z-10 bg-white dark:bg-[#1a242f] px-4">
+<div class="size-12 rounded-full border-4 border-primary bg-primary/10 text-primary flex items-center justify-center ring-4 ring-white dark:ring-[#1a242f]">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<div class="text-center">
+<p class="text-sm font-bold text-primary">تم القبول</p>
+<p class="text-[10px] font-bold text-primary">الآن</p>
+</div>
+</div>
+<!-- Step 4: Upcoming -->
+<div class="flex flex-col items-center gap-3 relative z-10 bg-white dark:bg-[#1a242f] px-4">
+<div class="size-10 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-400 flex items-center justify-center ring-4 ring-white dark:ring-[#1a242f]">
+<span class="material-symbols-outlined text-sm">payments</span>
+</div>
+<div class="text-center">
+<p class="text-sm font-medium text-gray-400">الدفع</p>
+<p class="text-[10px] text-gray-400">قادم</p>
+</div>
+</div>
+<!-- Step 5: Upcoming -->
+<div class="flex flex-col items-center gap-3 relative z-10 bg-white dark:bg-[#1a242f] px-4">
+<div class="size-10 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-400 flex items-center justify-center ring-4 ring-white dark:ring-[#1a242f]">
+<span class="material-symbols-outlined text-sm">flag</span>
+</div>
+<div class="text-center">
+<p class="text-sm font-medium text-gray-400">مكتمل</p>
+<p class="text-[10px] text-gray-400">قادم</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Panel / Approval Alert -->
+<div class="bg-primary/5 dark:bg-primary/10 border border-primary/20 rounded-xl p-6 mb-8 flex flex-col md:flex-row items-center justify-between gap-6 transition-all hover:shadow-md">
+<div class="flex gap-4">
+<div class="size-12 bg-primary text-white rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">celebration</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-lg font-bold text-primary">تمت الموافقة المبدئية وبانتظار السداد</h3>
+<p class="text-[#617589] dark:text-gray-300 leading-relaxed max-w-2xl">
+                                لقد تمت مراجعة طلب الإشراف الخاص بك والموافقة عليه من قبل اللجنة الأكاديمية. يرجى إتمام عملية الدفع لتفعيل الإشراف والبدء في التواصل مع المشرف المعين.
+                            </p>
+</div>
+</div>
+<button class="whitespace-nowrap bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-lg font-bold text-sm flex items-center gap-2 transition-transform active:scale-95 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-base">payments</span>
+                        الانتقال إلى الدفع
+                    </button>
+</div>
+<!-- Application Summary Card -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2 space-y-6">
+<div class="bg-white dark:bg-[#1a242f] border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl overflow-hidden">
+<div class="p-6 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center">
+<h3 class="font-bold">تفاصيل الطلب</h3>
+<span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded-full uppercase">مقبول</span>
+</div>
+<div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-12">
+<div class="space-y-1">
+<p class="text-xs text-gray-500 font-medium">عنوان البحث المقترح</p>
+<p class="font-bold">تطبيقات الذكاء الاصطناعي في نظم المعلومات الإدارية</p>
+</div>
+<div class="space-y-1">
+<p class="text-xs text-gray-500 font-medium">المشرف الأكاديمي</p>
+<p class="font-bold">د. إبراهيم القحطاني</p>
+</div>
+<div class="space-y-1">
+<p class="text-xs text-gray-500 font-medium">تاريخ التقديم</p>
+<p class="font-bold">12 أكتوبر 2023</p>
+</div>
+<div class="space-y-1">
+<p class="text-xs text-gray-500 font-medium">رقم الطلب</p>
+<p class="font-bold">#SUP-2023-9842</p>
+</div>
+<div class="sm:col-span-2 space-y-1">
+<p class="text-xs text-gray-500 font-medium">المجال البحثي</p>
+<div class="flex flex-wrap gap-2 pt-1">
+<span class="px-2 py-1 bg-gray-100 dark:bg-gray-800 text-xs rounded">علوم الحاسب</span>
+<span class="px-2 py-1 bg-gray-100 dark:bg-gray-800 text-xs rounded">نظم المعلومات</span>
+<span class="px-2 py-1 bg-gray-100 dark:bg-gray-800 text-xs rounded">تحليل البيانات</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Card: Payment Summary -->
+<div class="space-y-6">
+<div class="bg-white dark:bg-[#1a242f] border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-6">
+<h3 class="font-bold mb-4">ملخص الرسوم</h3>
+<div class="space-y-3 mb-6">
+<div class="flex justify-between text-sm">
+<span class="text-gray-500">رسوم الإشراف الأكاديمي</span>
+<span class="font-medium">1,200 ر.س</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-gray-500">ضريبة القيمة المضافة (15%)</span>
+<span class="font-medium">180 ر.س</span>
+</div>
+<div class="pt-3 border-t border-gray-100 dark:border-gray-800 flex justify-between font-bold text-lg">
+<span>الإجمالي</span>
+<span class="text-primary">1,380 ر.س</span>
+</div>
+</div>
+<button class="w-full bg-primary text-white py-3 rounded-lg font-bold hover:bg-primary/90 transition-colors">
+                                سدد الآن
+                            </button>
+<p class="text-[10px] text-gray-400 text-center mt-3">
+                                الدفع آمن ويتم عبر البوابة الحكومية المعتمدة
+                            </p>
+</div>
+<!-- Help Card -->
+<div class="bg-gray-50 dark:bg-gray-800/50 rounded-xl p-6 border border-dashed border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary">help</span>
+<h4 class="font-bold text-sm">تحتاج مساعدة؟</h4>
+</div>
+<p class="text-xs text-gray-500 leading-relaxed mb-4">
+                                إذا كنت تواجه أي مشكلة في عملية الدفع أو لديك استفسار حول الموافقة، لا تتردد في التواصل معنا.
+                            </p>
+<a class="text-xs text-primary font-bold underline" href="#">تواصل مع الدعم الفني</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

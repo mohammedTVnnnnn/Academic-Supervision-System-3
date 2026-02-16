@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html class="light" dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>الدعم الفني - منصة الإشراف الأكاديمي</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Cairo", "Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', 'Public Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200">
+<div class="flex h-screen overflow-hidden">
+    <!-- Side Navigation (Right Side for RTL) -->
+    <aside class="w-72 bg-white dark:bg-[#1a242f] border-l border-[#dbe0e6] dark:border-[#2d3a4a] flex flex-col h-full">
+        <div class="p-6 flex flex-col gap-8 h-full">
+            <!-- Platform Identity -->
+            <div class="flex items-center gap-3">
+                <div class="bg-primary p-2 rounded-lg text-white">
+                    <span class="material-symbols-outlined">school</span>
+                </div>
+                <h2 class="text-lg font-bold tracking-tight">منصة الإشراف</h2>
+            </div>
+            
+            <!-- User Profile Summary -->
+            <div class="flex items-center gap-3 p-3 bg-primary/5 dark:bg-primary/10 rounded-xl">
+                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuChfBUGIOnn4L4GOywFrMvdbGAtQBYPIeyPgMmV-Q4Ha4fmIeUnXKrhobQSraqUXR82yYu1Qmrt-GHo0YSqSHfPv35UvBAB2OVNODehNPjhRHhednr2YGc_liDq56by90Bqytim_U20ira1oJMr--ZptDYuGkN07JA-DCQr5eDopLcle78lf2WoLv3XTF1_S2yLLXpnc5ls3E-7AADQQdeLiqoJ27ZS_PuOjOHtqroNekrugwtXM16ygZScZi2w0ES7ng07puOOXK0");'></div>
+                <div class="flex flex-col">
+                    <h3 class="text-sm font-bold">أحمد محمد</h3>
+                    <p class="text-[#617589] dark:text-gray-400 text-xs">طالب دراسات عليا</p>
+                </div>
+            </div>
+            
+            <!-- Navigation Links -->
+            <nav class="flex flex-col gap-2 flex-1">
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="Student-board.html">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="font-medium">لوحة التحكم</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="my-requests.html">
+                    <span class="material-symbols-outlined">description</span>
+                    <span class="font-medium">طلباتي</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="invoices.html">
+                    <span class="material-symbols-outlined">receipt_long</span>
+                    <span class="font-medium">فواتيري</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="profile.html">
+                    <span class="material-symbols-outlined">person</span>
+                    <span class="font-medium">الملف الشخصي</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white" href="support.html">
+                    <span class="material-symbols-outlined">support_agent</span>
+                    <span class="font-medium">الدعم الفني</span>
+                </a>
+            </nav>
+            
+            <!-- Logout -->
+            <div class="pt-4 border-t border-gray-100 dark:border-gray-800">
+                <button class="flex items-center gap-3 px-4 py-3 w-full text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-xl transition-colors">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="font-medium">تسجيل الخروج</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+    
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col overflow-y-auto">
+        <!-- Top Header -->
+        <header class="h-16 border-b border-[#dbe0e6] dark:border-[#2d3a4a] bg-white/80 dark:bg-[#1a242f]/80 backdrop-blur-md px-8 flex items-center justify-between sticky top-0 z-10">
+            <h1 class="text-xl font-bold">الدعم الفني</h1>
+            <div class="flex items-center gap-4">
+                <button class="size-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 relative">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full"></span>
+                </button>
+                <button class="size-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
+                    <span class="material-symbols-outlined">settings</span>
+                </button>
+            </div>
+        </header>
+        
+        <div class="p-8 max-w-7xl mx-auto w-full">
+            <!-- Welcome Section -->
+            <div class="bg-gradient-to-br from-primary to-blue-600 rounded-xl p-8 mb-8 text-white relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-64 h-64 bg-white/10 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+                <div class="absolute bottom-0 right-0 w-96 h-96 bg-white/5 rounded-full translate-x-1/3 translate-y-1/3"></div>
+                
+                <div class="relative">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="size-16 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                            <span class="material-symbols-outlined text-3xl">support_agent</span>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold mb-1">مركز الدعم الفني</h2>
+                            <p class="text-white/80">نحن هنا لمساعدتك في أي استفسار أو مشكلة تواجهك</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                        <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="material-symbols-outlined text-sm">schedule</span>
+                                <span class="text-sm font-bold">وقت الاستجابة</span>
+                            </div>
+                            <p class="text-2xl font-bold">24 ساعة</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="material-symbols-outlined text-sm">confirmation_number</span>
+                                <span class="text-sm font-bold">تذاكرك النشطة</span>
+                            </div>
+                            <p class="text-2xl font-bold">2</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="material-symbols-outlined text-sm">check_circle</span>
+                                <span class="text-sm font-bold">تذاكر محلولة</span>
+                            </div>
+                            <p class="text-2xl font-bold">5</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <button class="bg-white dark:bg-[#1a242f] border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-6 hover:shadow-lg transition-all text-right group">
+                    <div class="size-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined">add_circle</span>
+                    </div>
+                    <h3 class="font-bold mb-2">فتح تذكرة جديدة</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">أرسل استفسارك أو مشكلتك</p>
+                </button>
+                
+                <button class="bg-white dark:bg-[#1a242f] border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-6 hover:shadow-lg transition-all text-right group">
+                    <div class="size-12 bg-green-500/10 text-green-600 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined">call</span>
+                    </div>
+                    <h3 class="font-bold mb-2">اتصل بنا</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">+966 54 512 3070</p>
+                </button>
+                
+                <button class="bg-white dark:bg-[#1a242f] border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-6 hover:shadow-lg transition-all text-right group">
+                    <div class="size-12 bg-purple-500/10 text-purple-600 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined">help</span>
+                    </div>
+                    <h3 class="font-bold mb-2">الأسئلة الشائعة</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">ابحث عن إجابات سريعة</p>
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Main Content -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- My Tickets -->
+                    <div class="bg-white dark:bg-[#1a242f] border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-bold">تذاكر الدعم الخاصة بي</h3>
+                            <div class="flex gap-2">
+                                <button class="px-4 py-2 rounded-lg bg-primary text-white text-sm font-medium">
+                                    الكل (7)
+                                </button>
+                                <button class="px-4 py-2 rounded-lg text-[#617589] hover:bg-gray-50 dark:hover:bg-gray-800 text-sm font-medium transition-colors">
+                                    مفتوحة (2)
+                                </button>
+                                <button class="px-4 py-2 rounded-lg text-[#617589] hover:bg-gray-50 dark:hover:bg-gray-800 text-sm font-medium transition-colors">
+                                    مغلقة (5)
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <!-- Ticket 1 - Open -->
+                            <div class="border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-5 hover:shadow-md transition-all">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="px-2 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400 text-xs font-bold rounded">مفتوحة</span>
+                                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs font-bold rounded">استفسار عام</span>
+                                            <span class="text-xs text-gray-500">#TICKET-2024-0156</span>
+                                        </div>
+                                        <h4 class="font-bold mb-2">استفسار عن مدة إصدار خطاب الإشراف</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                                            السلام عليكم، قدمت طلب إشراف أكاديمي منذ أسبوعين ولم يتم إصدار الخطاب حتى الآن. هل يمكنكم إفادتي بالمدة المتوقعة؟
+                                        </p>
+                                        <div class="flex items-center gap-4 text-xs text-gray-500">
+                                            <div class="flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-sm">schedule</span>
+                                                <span>تم الإنشاء: 14 فبراير 2024</span>
+                                            </div>
+                                            <div class="flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-sm">update</span>
+                                                <span>آخر تحديث: منذ 3 ساعات</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button class="text-primary hover:text-primary/80 transition-colors">
+                                        <span class="material-symbols-outlined">arrow_back</span>
+                                    </button>
+                                </div>
+                                <div class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-3">
+                                    <div class="flex items-start gap-3">
+                                        <div class="size-8 bg-green-600 text-white rounded-full flex items-center justify-center text-xs font-bold shrink-0">
+                                            AD
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="flex items-center gap-2 mb-1">
+                                                <span class="font-bold text-sm">فريق الدعم</span>
+                                                <span class="text-xs text-gray-500">منذ 3 ساعات</span>
+                                            </div>
+                                            <p class="text-sm text-gray-700 dark:text-gray-300">
+                                                وعليكم السلام. عادةً تستغرق عملية إصدار الخطاب من 3 إلى 21 يوم عمل بعد إتمام الدفع. يمكنك متابعة حالة طلبك من لوحة التحكم.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-3 flex gap-2">
+                                    <input type="text" placeholder="اكتب ردك هنا..." class="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-800 text-sm">
+                                    <button class="px-6 py-2 bg-primary text-white rounded-lg font-bold text-sm hover:bg-primary/90 transition-colors">
+                                        إرسال
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Ticket 2 - Open -->
+                            <div class="border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-5 hover:shadow-md transition-all">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="px-2 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400 text-xs font-bold rounded">مفتوحة</span>
+                                            <span class="px-2 py-1 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 text-xs font-bold rounded">مشكلة تقنية</span>
+                                            <span class="text-xs text-gray-500">#TICKET-2024-0148</span>
+                                        </div>
+                                        <h4 class="font-bold mb-2">خطأ في رفع المستندات</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                                            أواجه مشكلة في رفع ملف الداتا فلو، تظهر رسالة خطأ "حجم الملف كبير جداً" رغم أن الملف بحجم 2 MB فقط.
+                                        </p>
+                                        <div class="flex items-center gap-4 text-xs text-gray-500">
+                                            <div class="flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-sm">schedule</span>
+                                                <span>تم الإنشاء: 12 فبراير 2024</span>
+                                            </div>
+                                            <div class="flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-sm">update</span>
+                                                <span>آخر تحديث: منذ يوم</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button class="text-primary hover:text-primary/80 transition-colors">
+                                        <span class="material-symbols-outlined">arrow_back</span>
+                                    </button>
+                                </div>
+                                <div class="mt-3 flex gap-2">
+                                    <input type="text" placeholder="اكتب ردك هنا..." class="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-800 text-sm">
+                                    <button class="px-6 py-2 bg-primary text-white rounded-lg font-bold text-sm hover:bg-primary/90 transition-colors">
+                                        إرسال
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Ticket 3 - Closed -->
+                            <div class="border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-5 opacity-70 hover:opacity-100 transition-all">
+                                <div class="flex items-start justify-between">
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded">مغلقة</span>
+                                            <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 text-xs font-bold rounded">استفسار مالي</span>
+                                            <span class="text-xs text-gray-500">#TICKET-2024-0132</span>
+                                        </div>
+                                        <h4 class="font-bold mb-2">استفسار عن طريقة الدفع بالتقسيط</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                                            هل يمكن دفع رسوم الإشراف على أقساط؟ وما هي الخيارات المتاحة؟
+                                        </p>
+                                        <div class="flex items-center gap-4 text-xs text-gray-500 mb-3">
+                                            <div class="flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-sm">schedule</span>
+                                                <span>تم الإنشاء: 05 فبراير 2024</span>
+                                            </div>
+                                            <div class="flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-sm">check_circle</span>
+                                                <span>تم الحل: 06 فبراير 2024</span>
+                                            </div>
+                                        </div>
+                                        <div class="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-3 text-xs text-gray-600 dark:text-gray-400">
+                                            تم حل هذه التذكرة بنجاح
+                                        </div>
+                                    </div>
+                                    <button class="text-primary hover:text-primary/80 transition-colors">
+                                        <span class="material-symbols-outlined">arrow_back</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Ticket 4 - Closed -->
+                            <div class="border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-5 opacity-70 hover:opacity-100 transition-all">
+                                <div class="flex items-start justify-between">
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded">مغلقة</span>
+                                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs font-bold rounded">استفسار عام</span>
+                                            <span class="text-xs text-gray-500">#TICKET-2024-0098</span>
+                                        </div>
+                                        <h4 class="font-bold mb-2">كيفية تجديد الإشراف</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                                            ما هي خطوات تجديد خطاب الإشراف بعد انتهاء المدة؟
+                                        </p>
+                                        <div class="flex items-center gap-4 text-xs text-gray-500 mb-3">
+                                            <div class="flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-sm">schedule</span>
+                                                <span>تم الإنشاء: 20 يناير 2024</span>
+                                            </div>
+                                            <div class="flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-sm">check_circle</span>
+                                                <span>تم الحل: 21 يناير 2024</span>
+                                            </div>
+                                        </div>
+                                        <div class="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-3 text-xs text-gray-600 dark:text-gray-400">
+                                            تم حل هذه التذكرة بنجاح
+                                        </div>
+                                    </div>
+                                    <button class="text-primary hover:text-primary/80 transition-colors">
+                                        <span class="material-symbols-outlined">arrow_back</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ Section -->
+                    <div class="bg-white dark:bg-[#1a242f] border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-6">
+                        <h3 class="text-lg font-bold mb-6">الأسئلة الشائعة</h3>
+                        
+                        <div class="space-y-3">
+                            <!-- FAQ Item -->
+                            <details class="group border border-gray-200 dark:border-gray-700 rounded-lg">
+                                <summary class="flex items-center justify-between p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                                    <span class="font-bold text-sm">ما هي المدة المتوقعة لإصدار خطاب الإشراف؟</span>
+                                    <span class="material-symbols-outlined text-gray-400 group-open:rotate-180 transition-transform">expand_more</span>
+                                </summary>
+                                <div class="px-4 pb-4 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                                    تستغرق عملية إصدار خطاب الإشراف من 3 إلى 21 يوم عمل بعد إتمام عملية الدفع والموافقة النهائية على جميع المستندات المقدمة.
+                                </div>
+                            </details>
+                            
+                            <!-- FAQ Item -->
+                            <details class="group border border-gray-200 dark:border-gray-700 rounded-lg">
+                                <summary class="flex items-center justify-between p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                                    <span class="font-bold text-sm">ما هي المستندات المطلوبة للتسجيل؟</span>
+                                    <span class="material-symbols-outlined text-gray-400 group-open:rotate-180 transition-transform">expand_more</span>
+                                </summary>
+                                <div class="px-4 pb-4 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                                    المستندات المطلوبة تشمل: الشهادة الجامعية، صورة الإقامة أو هوية الزائر سارية المفعول، صورة جواز السفر، تقرير الداتا فلو (Dataflow)، وشهادة دورة BLS.
+                                </div>
+                            </details>
+                            
+                            <!-- FAQ Item -->
+                            <details class="group border border-gray-200 dark:border-gray-700 rounded-lg">
+                                <summary class="flex items-center justify-between p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                                    <span class="font-bold text-sm">هل يمكن دفع الرسوم على أقساط؟</span>
+                                    <span class="material-symbols-outlined text-gray-400 group-open:rotate-180 transition-transform">expand_more</span>
+                                </summary>
+                                <div class="px-4 pb-4 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                                    نعم، يمكن دفع الرسوم بطريقة التقسيط كل 3 أشهر مع إمكانية التجديد. ولكن في حال كان تخصصك أسنان أو صيدلة، يجب دفع رسوم السنة كاملة.
+                                </div>
+                            </details>
+                            
+                            <!-- FAQ Item -->
+                            <details class="group border border-gray-200 dark:border-gray-700 rounded-lg">
+                                <summary class="flex items-center justify-between p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                                    <span class="font-bold text-sm">كيف أقوم بتجديد خطاب الإشراف؟</span>
+                                    <span class="material-symbols-outlined text-gray-400 group-open:rotate-180 transition-transform">expand_more</span>
+                                </summary>
+                                <div class="px-4 pb-4 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                                    قبل انتهاء صلاحية الخطاب بـ 40 يوماً، سيرسل النظام إشعاراً تلقائياً. يمكنك الضغط على زر "تجديد" في بوابة الطالب، وسيتم ملء بياناتك السابقة تلقائياً لتسهيل العملية.
+                                </div>
+                            </details>
+                            
+                            <!-- FAQ Item -->
+                            <details class="group border border-gray-200 dark:border-gray-700 rounded-lg">
+                                <summary class="flex items-center justify-between p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                                    <span class="font-bold text-sm">ماذا أفعل إذا تم رفض طلبي؟</span>
+                                    <span class="material-symbols-outlined text-gray-400 group-open:rotate-180 transition-transform">expand_more</span>
+                                </summary>
+                                <div class="px-4 pb-4 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                                    في حال رفض الطلب، ستتلقى إشعاراً يوضح سبب الرفض. يمكنك مراجعة الملاحظات وإعادة التقديم بعد تصحيح الأخطاء أو استكمال المستندات الناقصة.
+                                </div>
+                            </details>
+                            
+                            <!-- FAQ Item -->
+                            <details class="group border border-gray-200 dark:border-gray-700 rounded-lg">
+                                <summary class="flex items-center justify-between p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                                    <span class="font-bold text-sm">هل يمكن استرداد المبلغ المدفوع؟</span>
+                                    <span class="material-symbols-outlined text-gray-400 group-open:rotate-180 transition-transform">expand_more</span>
+                                </summary>
+                                <div class="px-4 pb-4 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                                    لا يمكن استرداد المبالغ المدفوعة إلا في ظروف قاهرة يقررها المركز. يرجى التأكد من جميع المعلومات قبل إتمام عملية الدفع.
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sidebar -->
+                <div class="space-y-6">
+                    <!-- Contact Information -->
+                    <div class="bg-white dark:bg-[#1a242f] border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-6">
+                        <h3 class="text-lg font-bold mb-4">معلومات الاتصال</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3">
+                                <div class="size-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-sm">call</span>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-sm mb-1">الهاتف</p>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">0545123070</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-3">
+                                <div class="size-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-sm">email</span>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-sm mb-1">البريد الإلكتروني</p>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">support@fhtc.sa</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-3">
+                                <div class="size-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-sm">schedule</span>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-sm mb-1">ساعات العمل</p>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">الأحد - الخميس</p>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">9:00 ص - 5:00 م</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Media -->
+                    <div class="bg-white dark:bg-[#1a242f] border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-6">
+                        <h3 class="text-lg font-bold mb-4">تابعنا</h3>
+                        <div class="flex gap-3">
+                            <a href="#" class="size-10 bg-blue-500 hover:bg-blue-600 text-white rounded-lg flex items-center justify-center transition-colors">
+                                <span class="material-symbols-outlined text-sm">call</span>
+                            </a>
+                            <a href="#" class="size-10 bg-black hover:bg-gray-800 text-white rounded-lg flex items-center justify-center transition-colors">
+                                <span class="material-symbols-outlined text-sm">tag</span>
+                            </a>
+                            <a href="#" class="size-10 bg-green-500 hover:bg-green-600 text-white rounded-lg flex items-center justify-center transition-colors">
+                                <span class="material-symbols-outlined text-sm">forum</span>
+                            </a>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-4">
+                            @FHTC_MED
+                        </p>
+                    </div>
+                    
+                    <!-- New Ticket Form -->
+                    <div class="bg-white dark:bg-[#1a242f] border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-6">
+                        <h3 class="text-lg font-bold mb-4">فتح تذكرة جديدة</h3>
+                        <form class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-bold mb-2">نوع المشكلة</label>
+                                <select class="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-sm">
+                                    <option>استفسار عام</option>
+                                    <option>مشكلة تقنية</option>
+                                    <option>استفسار مالي</option>
+                                    <option>مشكلة في المستندات</option>
+                                    <option>أخرى</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-bold mb-2">العنوان</label>
+                                <input type="text" placeholder="اكتب عنوان المشكلة" class="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-sm">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-bold mb-2">الوصف</label>
+                                <textarea rows="4" placeholder="اشرح مشكلتك بالتفصيل" class="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-sm resize-none"></textarea>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-bold mb-2">إرفاق ملف (اختياري)</label>
+                                <div class="border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-lg p-4 text-center hover:border-primary transition-colors cursor-pointer">
+                                    <span class="material-symbols-outlined text-gray-400 text-2xl mb-2">upload_file</span>
+                                    <p class="text-xs text-gray-500">اسحب الملف أو اضغط للاختيار</p>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white py-3 rounded-lg font-bold transition-colors">
+                                إرسال التذكرة
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <!-- Help Tips -->
+                    <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-5">
+                        <div class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-blue-600 dark:text-blue-400">lightbulb</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-blue-900 dark:text-blue-200 mb-2">نصيحة</h4>
+                                <p class="text-xs text-blue-700 dark:text-blue-300 leading-relaxed">
+                                    قبل فتح تذكرة جديدة، ننصح بمراجعة قسم الأسئلة الشائعة، فقد تجد إجابة لاستفسارك مباشرة.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

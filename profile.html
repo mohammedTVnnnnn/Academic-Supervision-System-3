@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html class="light" dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>الملف الشخصي - منصة الإشراف الأكاديمي</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Cairo", "Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', 'Public Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200">
+<div class="flex h-screen overflow-hidden">
+    <!-- Side Navigation (Right Side for RTL) -->
+    <aside class="w-72 bg-white dark:bg-[#1a242f] border-l border-[#dbe0e6] dark:border-[#2d3a4a] flex flex-col h-full">
+        <div class="p-6 flex flex-col gap-8 h-full">
+            <!-- Platform Identity -->
+            <div class="flex items-center gap-3">
+                <div class="bg-primary p-2 rounded-lg text-white">
+                    <span class="material-symbols-outlined">school</span>
+                </div>
+                <h2 class="text-lg font-bold tracking-tight">منصة الإشراف</h2>
+            </div>
+            
+            <!-- User Profile Summary -->
+            <div class="flex items-center gap-3 p-3 bg-primary/5 dark:bg-primary/10 rounded-xl">
+                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuChfBUGIOnn4L4GOywFrMvdbGAtQBYPIeyPgMmV-Q4Ha4fmIeUnXKrhobQSraqUXR82yYu1Qmrt-GHo0YSqSHfPv35UvBAB2OVNODehNPjhRHhednr2YGc_liDq56by90Bqytim_U20ira1oJMr--ZptDYuGkN07JA-DCQr5eDopLcle78lf2WoLv3XTF1_S2yLLXpnc5ls3E-7AADQQdeLiqoJ27ZS_PuOjOHtqroNekrugwtXM16ygZScZi2w0ES7ng07puOOXK0");'></div>
+                <div class="flex flex-col">
+                    <h3 class="text-sm font-bold">أحمد محمد</h3>
+                    <p class="text-[#617589] dark:text-gray-400 text-xs">طالب دراسات عليا</p>
+                </div>
+            </div>
+            
+            <!-- Navigation Links -->
+            <nav class="flex flex-col gap-2 flex-1">
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="Student-board.html">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="font-medium">لوحة التحكم</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="my-requests.html">
+                    <span class="material-symbols-outlined">description</span>
+                    <span class="font-medium">طلباتي</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="invoices.html">
+                    <span class="material-symbols-outlined">receipt_long</span>
+                    <span class="font-medium">فواتيري</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white" href="profile.html">
+                    <span class="material-symbols-outlined">person</span>
+                    <span class="font-medium">الملف الشخصي</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="support.html">
+                    <span class="material-symbols-outlined">support_agent</span>
+                    <span class="font-medium">الدعم الفني</span>
+                </a>
+            </nav>
+            
+            <!-- Logout -->
+            <div class="pt-4 border-t border-gray-100 dark:border-gray-800">
+                <button class="flex items-center gap-3 px-4 py-3 w-full text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-xl transition-colors">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="font-medium">تسجيل الخروج</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+    
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col overflow-y-auto">
+        <!-- Top Header -->
+        <header class="h-16 border-b border-[#dbe0e6] dark:border-[#2d3a4a] bg-white/80 dark:bg-[#1a242f]/80 backdrop-blur-md px-8 flex items-center justify-between sticky top-0 z-10">
+            <h1 class="text-xl font-bold">الملف الشخصي</h1>
+            <div class="flex items-center gap-4">
+                <button class="size-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 relative">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full"></span>
+                </button>
+                <button class="size-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
+                    <span class="material-symbols-outlined">settings</span>
+                </button>
+            </div>
+        </header>
+        
+        <div class="p-8 max-w-6xl mx-auto w-full">
+            <!-- Profile Header Card -->
+            <div class="bg-gradient-to-br from-primary to-blue-600 rounded-xl p-8 mb-8 text-white relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-64 h-64 bg-white/10 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+                <div class="absolute bottom-0 right-0 w-96 h-96 bg-white/5 rounded-full translate-x-1/3 translate-y-1/3"></div>
+                
+                <div class="relative flex items-center gap-6">
+                    <div class="relative">
+                        <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-24 ring-4 ring-white/30" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuChfBUGIOnn4L4GOywFrMvdbGAtQBYPIeyPgMmV-Q4Ha4fmIeUnXKrhobQSraqUXR82yYu1Qmrt-GHo0YSqSHfPv35UvBAB2OVNODehNPjhRHhednr2YGc_liDq56by90Bqytim_U20ira1oJMr--ZptDYuGkN07JA-DCQr5eDopLcle78lf2WoLv3XTF1_S2yLLXpnc5ls3E-7AADQQdeLiqoJ27ZS_PuOjOHtqroNekrugwtXM16ygZScZi2w0ES7ng07puOOXK0");'></div>
+                        <button class="absolute bottom-0 left-0 size-8 bg-white text-primary rounded-full flex items-center justify-center shadow-lg hover:bg-gray-50 transition-colors">
+                            <span class="material-symbols-outlined text-sm">edit</span>
+                        </button>
+                    </div>
+                    <div class="flex-1">
+                        <h2 class="text-2xl font-bold mb-1">أحمد محمد عبدالله</h2>
+                        <p class="text-white/80 mb-3">طالب دراسات عليا - طب بشري</p>
+                        <div class="flex gap-4 text-sm">
+                            <div class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">badge</span>
+                                <span>رقم الطالب: STD-2023-4587</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">event</span>
+                                <span>تاريخ التسجيل: 15 سبتمبر 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white px-6 py-3 rounded-lg font-bold flex items-center gap-2 transition-all">
+                        <span class="material-symbols-outlined">edit</span>
+                        تعديل الملف الشخصي
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Navigation Tabs -->
+            <div class="bg-white dark:bg-[#1a242f] rounded-xl border border-[#dbe0e6] dark:border-[#2d3a4a] mb-6">
+                <div class="flex gap-1 p-2">
+                    <button class="px-6 py-3 rounded-lg bg-primary text-white font-medium text-sm">
+                        المعلومات الشخصية
+                    </button>
+                    <button class="px-6 py-3 rounded-lg text-[#617589] hover:bg-gray-50 dark:hover:bg-gray-800 font-medium text-sm transition-colors">
+                        المستندات
+                    </button>
+                    <button class="px-6 py-3 rounded-lg text-[#617589] hover:bg-gray-50 dark:hover:bg-gray-800 font-medium text-sm transition-colors">
+                        الأمان
+                    </button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Main Content -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Personal Information -->
+                    <div class="bg-white dark:bg-[#1a242f] border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-bold">المعلومات الشخصية</h3>
+                            <button class="text-primary hover:text-primary/80 font-medium text-sm flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">edit</span>
+                                تعديل
+                            </button>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase">الاسم الكامل</label>
+                                <p class="font-bold">أحمد محمد عبدالله الأحمدي</p>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase">البريد الإلكتروني</label>
+                                <p class="font-bold flex items-center gap-2">
+                                    ahmed.mohammed@email.com
+                                    <span class="px-2 py-0.5 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded">موثق</span>
+                                </p>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase">رقم الجوال</label>
+                                <p class="font-bold flex items-center gap-2">
+                                    +966 55 123 4567
+                                    <span class="px-2 py-0.5 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded">موثق</span>
+                                </p>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase">تاريخ الميلاد</label>
+                                <p class="font-bold">15 مارس 1998</p>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase">الجنسية</label>
+                                <p class="font-bold">سوداني</p>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase">الجنس</label>
+                                <p class="font-bold">ذكر</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Academic Information -->
+                    <div class="bg-white dark:bg-[#1a242f] border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-bold">المعلومات الأكاديمية</h3>
+                            <button class="text-primary hover:text-primary/80 font-medium text-sm flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">edit</span>
+                                تعديل
+                            </button>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase">التخصص</label>
+                                <p class="font-bold">طب بشري</p>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase">نوع الخطة</label>
+                                <p class="font-bold">خطة مطبقة في السعودية</p>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase">الجامعة</label>
+                                <p class="font-bold">جامعة الخرطوم</p>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase">سنة التخرج</label>
+                                <p class="font-bold">2022</p>
+                            </div>
+                            <div class="space-y-2 md:col-span-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase">جهة التدريب الحالية</label>
+                                <p class="font-bold">مستشفى الملك فيصل التخصصي - الرياض</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Residence Information -->
+                    <div class="bg-white dark:bg-[#1a242f] border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-bold">معلومات الإقامة</h3>
+                            <button class="text-primary hover:text-primary/80 font-medium text-sm flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">edit</span>
+                                تعديل
+                            </button>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase">نوع الإقامة</label>
+                                <p class="font-bold">إقامة زائر</p>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase">رقم الإقامة</label>
+                                <p class="font-bold">2345678901</p>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase">تاريخ الإصدار</label>
+                                <p class="font-bold">10 يناير 2024</p>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase">تاريخ الانتهاء</label>
+                                <div class="flex items-center gap-2">
+                                    <p class="font-bold">10 يوليو 2024</p>
+                                    <span class="px-2 py-0.5 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded">سارية</span>
+                                </div>
+                            </div>
+                            <div class="space-y-2 md:col-span-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase">رقم جواز السفر</label>
+                                <p class="font-bold">A12345678</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Documents Section -->
+                    <div class="bg-white dark:bg-[#1a242f] border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-bold">المستندات المرفوعة</h3>
+                            <button class="text-primary hover:text-primary/80 font-medium text-sm flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">upload</span>
+                                رفع مستند جديد
+                            </button>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <!-- Document Item -->
+                            <div class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <div class="size-10 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-lg flex items-center justify-center">
+                                        <span class="material-symbols-outlined">picture_as_pdf</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-sm">الشهادة الجامعية</p>
+                                        <p class="text-xs text-gray-500">تم الرفع في 15 سبتمبر 2023</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded">موثق</span>
+                                    <button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors">
+                                        <span class="material-symbols-outlined text-sm">visibility</span>
+                                    </button>
+                                    <button class="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg transition-colors">
+                                        <span class="material-symbols-outlined text-sm">download</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Document Item -->
+                            <div class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <div class="size-10 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-lg flex items-center justify-center">
+                                        <span class="material-symbols-outlined">picture_as_pdf</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-sm">صورة الإقامة</p>
+                                        <p class="text-xs text-gray-500">تم الرفع في 10 يناير 2024</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded">موثق</span>
+                                    <button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors">
+                                        <span class="material-symbols-outlined text-sm">visibility</span>
+                                    </button>
+                                    <button class="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg transition-colors">
+                                        <span class="material-symbols-outlined text-sm">download</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Document Item -->
+                            <div class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <div class="size-10 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-lg flex items-center justify-center">
+                                        <span class="material-symbols-outlined">picture_as_pdf</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-sm">تقرير الداتا فلو</p>
+                                        <p class="text-xs text-gray-500">تم الرفع في 15 سبتمبر 2023</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded">موثق</span>
+                                    <button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors">
+                                        <span class="material-symbols-outlined text-sm">visibility</span>
+                                    </button>
+                                    <button class="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg transition-colors">
+                                        <span class="material-symbols-outlined text-sm">download</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Document Item -->
+                            <div class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <div class="size-10 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-lg flex items-center justify-center">
+                                        <span class="material-symbols-outlined">picture_as_pdf</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-sm">صورة جواز السفر</p>
+                                        <p class="text-xs text-gray-500">تم الرفع في 15 سبتمبر 2023</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded">موثق</span>
+                                    <button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors">
+                                        <span class="material-symbols-outlined text-sm">visibility</span>
+                                    </button>
+                                    <button class="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg transition-colors">
+                                        <span class="material-symbols-outlined text-sm">download</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Document Item -->
+                            <div class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <div class="size-10 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-lg flex items-center justify-center">
+                                        <span class="material-symbols-outlined">picture_as_pdf</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-sm">شهادة BLS</p>
+                                        <p class="text-xs text-gray-500">تم الرفع في 20 أكتوبر 2023</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded">موثق</span>
+                                    <button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors">
+                                        <span class="material-symbols-outlined text-sm">visibility</span>
+                                    </button>
+                                    <button class="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg transition-colors">
+                                        <span class="material-symbols-outlined text-sm">download</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sidebar -->
+                <div class="space-y-6">
+                    <!-- Account Status -->
+                    <div class="bg-white dark:bg-[#1a242f] border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-6">
+                        <h3 class="text-lg font-bold mb-4">حالة الحساب</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-green-500 text-sm">check_circle</span>
+                                    <span class="text-sm font-medium">الحساب نشط</span>
+                                </div>
+                                <span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded">فعّال</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-green-500 text-sm">verified</span>
+                                    <span class="text-sm font-medium">البريد موثق</span>
+                                </div>
+                                <span class="material-symbols-outlined text-green-500 text-sm">done</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-green-500 text-sm">phone_enabled</span>
+                                    <span class="text-sm font-medium">الجوال موثق</span>
+                                </div>
+                                <span class="material-symbols-outlined text-green-500 text-sm">done</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Stats -->
+                    <div class="bg-white dark:bg-[#1a242f] border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-6">
+                        <h3 class="text-lg font-bold mb-4">إحصائيات سريعة</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-600 dark:text-gray-400">مجموع الطلبات</span>
+                                <span class="text-xl font-bold text-primary">8</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-600 dark:text-gray-400">الطلبات المكتملة</span>
+                                <span class="text-xl font-bold text-green-600">5</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-600 dark:text-gray-400">قيد المعالجة</span>
+                                <span class="text-xl font-bold text-orange-600">2</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-600 dark:text-gray-400">المدفوعات</span>
+                                <span class="text-xl font-bold text-blue-600">7,200 ر.س</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Document Verification Alert -->
+                    <div class="bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 rounded-xl p-5">
+                        <div class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-orange-600 dark:text-orange-400">warning</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-orange-900 dark:text-orange-200 mb-1">تحديث الإقامة</h4>
+                                <p class="text-xs text-orange-700 dark:text-orange-300 leading-relaxed mb-3">
+                                    إقامتك ستنتهي خلال 5 أشهر. يرجى تحديث المستندات قريباً.
+                                </p>
+                                <button class="text-xs text-orange-700 dark:text-orange-300 font-bold underline hover:no-underline">
+                                    رفع إقامة جديدة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="bg-white dark:bg-[#1a242f] border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-6">
+                        <h3 class="text-lg font-bold mb-4">إجراءات سريعة</h3>
+                        <div class="space-y-2">
+                            <button class="w-full flex items-center gap-3 p-3 text-right hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors">
+                                <span class="material-symbols-outlined text-primary">password</span>
+                                <span class="text-sm font-medium">تغيير كلمة المرور</span>
+                            </button>
+                            <button class="w-full flex items-center gap-3 p-3 text-right hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors">
+                                <span class="material-symbols-outlined text-primary">security</span>
+                                <span class="text-sm font-medium">المصادقة الثنائية</span>
+                            </button>
+                            <button class="w-full flex items-center gap-3 p-3 text-right hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors">
+                                <span class="material-symbols-outlined text-primary">download</span>
+                                <span class="text-sm font-medium">تحميل بياناتي</span>
+                            </button>
+                            <button class="w-full flex items-center gap-3 p-3 text-right hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors text-red-600">
+                                <span class="material-symbols-outlined">delete</span>
+                                <span class="text-sm font-medium">حذف الحساب</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

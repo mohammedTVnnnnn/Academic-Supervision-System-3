@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>مدفوعات الطلاب والفواتير | نظام الإشراف الأكاديمي</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13daec",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#102022",
+                        "pending-orange": "#fff7ed",
+                        "pending-text": "#c2410c"
+                    },
+                    fontFamily: {
+                        "display": ["Cairo", "Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Cairo', 'Public Sans', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111718] dark:text-white transition-colors duration-300">
+<div class="flex min-h-screen">
+<!-- Sidebar Navigation (Right side for RTL) -->
+<aside class="w-72 bg-white dark:bg-background-dark border-l border-[#dbe5e6] dark:border-slate-800 flex flex-col fixed inset-y-0 right-0 z-50">
+<div class="p-6 flex flex-col h-full">
+<!-- Brand -->
+<div class="flex items-center gap-3 mb-10">
+<div class="bg-primary/20 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary text-3xl">school</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-[#111718] dark:text-white text-lg font-bold leading-tight">الإشراف الأكاديمي</h1>
+<p class="text-[#618689] text-xs">بوابة الطالب الذكية</p>
+</div>
+</div>
+<!-- Nav Links -->
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-[#618689] hover:bg-background-light dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">لوحة التحكم</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-[#618689] hover:bg-background-light dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="text-sm font-medium">الطلبات الأكاديمية</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-primary/10 text-primary rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined font-fill">payments</span>
+<span class="text-sm font-bold">الفواتير والمدفوعات</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-[#618689] hover:bg-background-light dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-sm font-medium">الملف الشخصي</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-[#618689] hover:bg-background-light dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">الإعدادات</span>
+</a>
+</nav>
+<!-- Bottom Actions -->
+<div class="pt-6 border-t border-[#dbe5e6] dark:border-slate-800 mt-auto">
+<button class="flex items-center w-full gap-3 px-3 py-2.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 rounded-lg transition-all">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">تسجيل الخروج</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 mr-72 p-8">
+<div class="max-w-6xl mx-auto space-y-6">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div>
+<h2 class="text-3xl font-black text-[#111718] dark:text-white mb-2">مدفوعات الطلاب والفواتير</h2>
+<p class="text-[#618689] text-base">إدارة فواتيرك وسداد الرسوم للطلبات المعتمدة من قبل المشرفين</p>
+</div>
+<button class="flex items-center gap-2 px-5 py-2.5 bg-white dark:bg-slate-800 border border-[#dbe5e6] dark:border-slate-700 rounded-lg text-sm font-bold shadow-sm hover:bg-gray-50 transition-all">
+<span class="material-symbols-outlined text-xl">download</span>
+                        تحميل التقرير المالي
+                    </button>
+</div>
+<!-- Quick Stats -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-[#dbe5e6] dark:border-slate-700 shadow-sm flex flex-col gap-1">
+<p class="text-[#618689] text-sm font-medium">إجمالي المبلغ المستحق</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-black text-[#111718] dark:text-white">2,450.00</span>
+<span class="text-sm font-bold text-[#618689]">SAR</span>
+</div>
+<p class="text-orange-500 text-xs mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span>
+                            بانتظار السداد لعدد 2 طلب
+                        </p>
+</div>
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-[#dbe5e6] dark:border-slate-700 shadow-sm flex flex-col gap-1">
+<p class="text-[#618689] text-sm font-medium">الفواتير المدفوعة</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-black text-[#111718] dark:text-white">12</span>
+<span class="text-sm font-bold text-[#618689]">عملية</span>
+</div>
+<p class="text-green-600 text-xs mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                            تم التحقق من جميع الدفعات
+                        </p>
+</div>
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-[#dbe5e6] dark:border-slate-700 shadow-sm flex flex-col gap-1">
+<p class="text-[#618689] text-sm font-medium">طلبات قيد المراجعة</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-black text-[#111718] dark:text-white">3</span>
+<span class="text-sm font-bold text-[#618689]">طلبات</span>
+</div>
+<p class="text-[#618689] text-xs mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">info</span>
+                            لن تظهر الفاتورة حتى يتم الاعتماد
+                        </p>
+</div>
+</div>
+<!-- Info Alert -->
+<div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800 rounded-xl p-5 flex items-start gap-4">
+<span class="material-symbols-outlined text-blue-600 dark:text-blue-400">priority_high</span>
+<div class="flex-1">
+<p class="text-blue-800 dark:text-blue-200 font-bold text-base">ملاحظة هامة حول نظام الدفع</p>
+<p class="text-blue-700 dark:text-blue-300 text-sm mt-1 leading-relaxed">
+                            يتم إصدار الفاتورة آلياً فقط بعد الحصول على الموافقة الرسمية على طلبك من قبل المشرف الأكاديمي. إذا كان طلبك "قيد المراجعة"، يرجى الانتظار حتى يتغير حالته إلى "معتمد" ليظهر زر الدفع.
+                        </p>
+</div>
+<a class="flex items-center gap-1 text-sm font-bold text-blue-800 dark:text-blue-200 hover:underline" href="#">
+                        عرض حالة الطلبات
+                        <span class="material-symbols-outlined text-lg">arrow_left</span>
+</a>
+</div>
+<!-- Toolbar -->
+<div class="flex flex-col md:flex-row gap-4 items-center">
+<div class="relative flex-1 w-full">
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-[#618689]">search</span>
+<input class="w-full bg-white dark:bg-slate-800 border-[#dbe5e6] dark:border-slate-700 rounded-lg py-3 pr-12 pl-4 text-sm focus:ring-primary focus:border-primary" placeholder="البحث برقم الفاتورة أو اسم الطلب..." type="text"/>
+</div>
+<div class="flex gap-2 w-full md:w-auto">
+<select class="bg-white dark:bg-slate-800 border-[#dbe5e6] dark:border-slate-700 rounded-lg py-3 px-4 text-sm focus:ring-primary focus:border-primary flex-1 md:w-40">
+<option>جميع الحالات</option>
+<option>بانتظار الدفع</option>
+<option>تم الدفع</option>
+<option>تم التحقق</option>
+</select>
+<button class="bg-white dark:bg-slate-800 border border-[#dbe5e6] dark:border-slate-700 p-3 rounded-lg hover:bg-gray-50 transition-all">
+<span class="material-symbols-outlined text-[#618689]">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Invoices Table -->
+<div class="bg-white dark:bg-slate-800 border border-[#dbe5e6] dark:border-slate-700 rounded-xl overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-right border-collapse">
+<thead>
+<tr class="bg-background-light dark:bg-slate-900/50 border-b border-[#dbe5e6] dark:border-slate-700">
+<th class="px-6 py-4 text-sm font-bold text-[#618689]">رقم الفاتورة</th>
+<th class="px-6 py-4 text-sm font-bold text-[#618689]">اسم الطلب الأكاديمي</th>
+<th class="px-6 py-4 text-sm font-bold text-[#618689]">تاريخ الإصدار</th>
+<th class="px-6 py-4 text-sm font-bold text-[#618689]">المبلغ</th>
+<th class="px-6 py-4 text-sm font-bold text-[#618689]">الحالة</th>
+<th class="px-6 py-4 text-sm font-bold text-[#618689]">الإجراءات</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#dbe5e6] dark:divide-slate-700">
+<!-- Pending Payment Item -->
+<tr class="bg-pending-orange/50 dark:bg-orange-900/10 hover:bg-pending-orange transition-all">
+<td class="px-6 py-5 text-sm font-bold">#INV-2024-089</td>
+<td class="px-6 py-5">
+<p class="text-sm font-bold text-[#111718] dark:text-white">طلب تمديد فترة البحث</p>
+<p class="text-xs text-[#618689]">الفصل الدراسي الأول - 2024</p>
+</td>
+<td class="px-6 py-5 text-sm">12 أكتوبر 2023</td>
+<td class="px-6 py-5 text-sm font-black">1,200.00 SAR</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300">
+                                            بانتظار الدفع
+                                        </span>
+</td>
+<td class="px-6 py-5">
+<button class="bg-primary text-white px-6 py-2 rounded-lg text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+                                            سدد الآن
+                                        </button>
+</td>
+</tr>
+<!-- Paid Item -->
+<tr class="hover:bg-gray-50 dark:hover:bg-slate-700/50 transition-all">
+<td class="px-6 py-5 text-sm font-bold">#INV-2024-045</td>
+<td class="px-6 py-5">
+<p class="text-sm font-bold text-[#111718] dark:text-white">رسوم الإشراف الفصلي</p>
+<p class="text-xs text-[#618689]">الفصل الدراسي الأول - 2024</p>
+</td>
+<td class="px-6 py-5 text-sm">05 سبتمبر 2023</td>
+<td class="px-6 py-5 text-sm font-black">850.00 SAR</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300">
+                                            تم التحقق
+                                        </span>
+</td>
+<td class="px-6 py-5">
+<button class="flex items-center gap-1 text-primary font-bold text-sm hover:underline">
+<span class="material-symbols-outlined text-lg">receipt_long</span>
+                                            إيصال الدفع
+                                        </button>
+</td>
+</tr>
+<!-- Another Pending -->
+<tr class="bg-pending-orange/50 dark:bg-orange-900/10 hover:bg-pending-orange transition-all">
+<td class="px-6 py-5 text-sm font-bold">#INV-2024-112</td>
+<td class="px-6 py-5">
+<p class="text-sm font-bold text-[#111718] dark:text-white">اختبار الكفاءة اللغوية</p>
+<p class="text-xs text-[#618689]">خدمات إضافية</p>
+</td>
+<td class="px-6 py-5 text-sm">20 أكتوبر 2023</td>
+<td class="px-6 py-5 text-sm font-black">400.00 SAR</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300">
+                                            بانتظار الدفع
+                                        </span>
+</td>
+<td class="px-6 py-5">
+<button class="bg-primary text-white px-6 py-2 rounded-lg text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+                                            سدد الآن
+                                        </button>
+</td>
+</tr>
+<!-- Verified Item -->
+<tr class="hover:bg-gray-50 dark:hover:bg-slate-700/50 transition-all">
+<td class="px-6 py-5 text-sm font-bold">#INV-2023-982</td>
+<td class="px-6 py-5">
+<p class="text-sm font-bold text-[#111718] dark:text-white">رسوم المختبر المتقدم</p>
+<p class="text-xs text-[#618689]">الفصل الصيفي - 2023</p>
+</td>
+<td class="px-6 py-5 text-sm">15 يونيو 2023</td>
+<td class="px-6 py-5 text-sm font-black">1,500.00 SAR</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300">
+                                            تم التحقق
+                                        </span>
+</td>
+<td class="px-6 py-5">
+<button class="flex items-center gap-1 text-primary font-bold text-sm hover:underline">
+<span class="material-symbols-outlined text-lg">receipt_long</span>
+                                            إيصال الدفع
+                                        </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 flex items-center justify-between border-t border-[#dbe5e6] dark:border-slate-700 bg-gray-50/50 dark:bg-slate-900/50">
+<p class="text-sm text-[#618689]">عرض 4 من أصل 15 فاتورة</p>
+<div class="flex gap-2">
+<button class="p-2 rounded-lg border border-[#dbe5e6] dark:border-slate-700 bg-white dark:bg-slate-800 disabled:opacity-50">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<button class="p-2 rounded-lg border border-[#dbe5e6] dark:border-slate-700 bg-white dark:bg-slate-800">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Help Section -->
+<div class="flex flex-col md:flex-row gap-6">
+<div class="flex-1 bg-white dark:bg-slate-800 p-6 rounded-xl border border-[#dbe5e6] dark:border-slate-700 flex items-center gap-4">
+<div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">help</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-[#111718] dark:text-white">تحتاج مساعدة؟</h4>
+<p class="text-xs text-[#618689] mt-1">إذا واجهت مشكلة في الدفع أو لم تظهر الفاتورة، تواصل مع الدعم الفني.</p>
+</div>
+<button class="mr-auto text-primary text-sm font-bold">تواصل معنا</button>
+</div>
+<div class="flex-1 bg-white dark:bg-slate-800 p-6 rounded-xl border border-[#dbe5e6] dark:border-slate-700 flex items-center gap-4">
+<div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">verified_user</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-[#111718] dark:text-white">دفع آمن</h4>
+<p class="text-xs text-[#618689] mt-1">جميع المعاملات المالية مشفرة وتتم عبر بوابات دفع معتمدة رسمياً.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

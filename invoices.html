@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html class="light" dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>فواتيري - منصة الإشراف الأكاديمي</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Cairo", "Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', 'Public Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200">
+<div class="flex h-screen overflow-hidden">
+    <!-- Side Navigation (Right Side for RTL) -->
+    <aside class="w-72 bg-white dark:bg-[#1a242f] border-l border-[#dbe0e6] dark:border-[#2d3a4a] flex flex-col h-full">
+        <div class="p-6 flex flex-col gap-8 h-full">
+            <!-- Platform Identity -->
+            <div class="flex items-center gap-3">
+                <div class="bg-primary p-2 rounded-lg text-white">
+                    <span class="material-symbols-outlined">school</span>
+                </div>
+                <h2 class="text-lg font-bold tracking-tight">منصة الإشراف</h2>
+            </div>
+            
+            <!-- User Profile Summary -->
+            <div class="flex items-center gap-3 p-3 bg-primary/5 dark:bg-primary/10 rounded-xl">
+                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuChfBUGIOnn4L4GOywFrMvdbGAtQBYPIeyPgMmV-Q4Ha4fmIeUnXKrhobQSraqUXR82yYu1Qmrt-GHo0YSqSHfPv35UvBAB2OVNODehNPjhRHhednr2YGc_liDq56by90Bqytim_U20ira1oJMr--ZptDYuGkN07JA-DCQr5eDopLcle78lf2WoLv3XTF1_S2yLLXpnc5ls3E-7AADQQdeLiqoJ27ZS_PuOjOHtqroNekrugwtXM16ygZScZi2w0ES7ng07puOOXK0");'></div>
+                <div class="flex flex-col">
+                    <h3 class="text-sm font-bold">أحمد محمد</h3>
+                    <p class="text-[#617589] dark:text-gray-400 text-xs">طالب دراسات عليا</p>
+                </div>
+            </div>
+            
+            <!-- Navigation Links -->
+            <nav class="flex flex-col gap-2 flex-1">
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="Student-board.html">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="font-medium">لوحة التحكم</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="my-requests.html">
+                    <span class="material-symbols-outlined">description</span>
+                    <span class="font-medium">طلباتي</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white" href="invoices.html">
+                    <span class="material-symbols-outlined">receipt_long</span>
+                    <span class="font-medium">فواتيري</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="profile.html">
+                    <span class="material-symbols-outlined">person</span>
+                    <span class="font-medium">الملف الشخصي</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="support.html">
+                    <span class="material-symbols-outlined">support_agent</span>
+                    <span class="font-medium">الدعم الفني</span>
+                </a>
+            </nav>
+            
+            <!-- Logout -->
+            <div class="pt-4 border-t border-gray-100 dark:border-gray-800">
+                <button class="flex items-center gap-3 px-4 py-3 w-full text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-xl transition-colors">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="font-medium">تسجيل الخروج</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+    
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col overflow-y-auto">
+        <!-- Top Header -->
+        <header class="h-16 border-b border-[#dbe0e6] dark:border-[#2d3a4a] bg-white/80 dark:bg-[#1a242f]/80 backdrop-blur-md px-8 flex items-center justify-between sticky top-0 z-10">
+            <h1 class="text-xl font-bold">فواتيري</h1>
+            <div class="flex items-center gap-4">
+                <button class="size-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 relative">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full"></span>
+                </button>
+                <button class="size-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
+                    <span class="material-symbols-outlined">settings</span>
+                </button>
+            </div>
+        </header>
+        
+        <div class="p-8 max-w-7xl mx-auto w-full">
+            <!-- Financial Summary Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-6 text-white relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-32 h-32 bg-white/10 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+                    <div class="relative">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-white/80 text-sm font-medium">إجمالي المدفوعات</span>
+                            <span class="material-symbols-outlined">payments</span>
+                        </div>
+                        <p class="text-3xl font-bold">14,400 ر.س</p>
+                        <p class="text-xs text-white/70 mt-1">7 فواتير مسددة</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-6 text-white relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-32 h-32 bg-white/10 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+                    <div class="relative">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-white/80 text-sm font-medium">المدفوع هذا العام</span>
+                            <span class="material-symbols-outlined">trending_up</span>
+                        </div>
+                        <p class="text-3xl font-bold">7,200 ر.س</p>
+                        <p class="text-xs text-white/70 mt-1">2024</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl p-6 text-white relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-32 h-32 bg-white/10 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+                    <div class="relative">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-white/80 text-sm font-medium">فواتير معلقة</span>
+                            <span class="material-symbols-outlined">schedule</span>
+                        </div>
+                        <p class="text-3xl font-bold">1,800 ر.س</p>
+                        <p class="text-xs text-white/70 mt-1">فاتورة واحدة</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl p-6 text-white relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-32 h-32 bg-white/10 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+                    <div class="relative">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-white/80 text-sm font-medium">متوسط الدفعة</span>
+                            <span class="material-symbols-outlined">calculate</span>
+                        </div>
+                        <p class="text-3xl font-bold">2,057 ر.س</p>
+                        <p class="text-xs text-white/70 mt-1">لكل فاتورة</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pending Payment Alert -->
+            <div class="bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 rounded-xl p-6 mb-8 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="size-12 bg-orange-500 text-white rounded-full flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined">error</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-orange-900 dark:text-orange-200 mb-1">فاتورة بانتظار السداد</h3>
+                        <p class="text-sm text-orange-700 dark:text-orange-300">
+                            لديك فاتورة بمبلغ 1,800 ر.س بانتظار السداد. يرجى إتمام الدفع لتفعيل خطاب الإشراف.
+                        </p>
+                    </div>
+                </div>
+                <button class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-bold flex items-center gap-2 transition-all whitespace-nowrap">
+                    <span class="material-symbols-outlined">payments</span>
+                    ادفع الآن
+                </button>
+            </div>
+            
+            <!-- Filter Tabs -->
+            <div class="bg-white dark:bg-[#1a242f] rounded-xl border border-[#dbe0e6] dark:border-[#2d3a4a] mb-6">
+                <div class="flex gap-1 p-2">
+                    <button class="px-4 py-2 rounded-lg bg-primary text-white font-medium text-sm">
+                        الكل (8)
+                    </button>
+                    <button class="px-4 py-2 rounded-lg text-[#617589] hover:bg-gray-50 dark:hover:bg-gray-800 font-medium text-sm transition-colors">
+                        مدفوعة (7)
+                    </button>
+                    <button class="px-4 py-2 rounded-lg text-[#617589] hover:bg-gray-50 dark:hover:bg-gray-800 font-medium text-sm transition-colors">
+                        معلقة (1)
+                    </button>
+                    <button class="px-4 py-2 rounded-lg text-[#617589] hover:bg-gray-50 dark:hover:bg-gray-800 font-medium text-sm transition-colors">
+                        2024
+                    </button>
+                    <button class="px-4 py-2 rounded-lg text-[#617589] hover:bg-gray-50 dark:hover:bg-gray-800 font-medium text-sm transition-colors">
+                        2023
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Invoices List -->
+            <div class="space-y-4">
+                <!-- Invoice 1 - Pending -->
+                <div class="bg-white dark:bg-[#1a242f] border-2 border-orange-200 dark:border-orange-800 rounded-xl p-6 hover:shadow-lg transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-4">
+                            <div class="size-14 bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 rounded-xl flex items-center justify-center">
+                                <span class="material-symbols-outlined text-2xl">receipt</span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <h3 class="font-bold">فاتورة رقم #INV-2024-0158</h3>
+                                    <span class="px-2 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400 text-xs font-bold rounded">معلقة</span>
+                                </div>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">طلب #SUP-2024-0158 - طب بشري (تسجيل جديد)</p>
+                            </div>
+                        </div>
+                        <div class="text-left">
+                            <p class="text-2xl font-bold text-orange-600 dark:text-orange-400">1,800 ر.س</p>
+                            <p class="text-xs text-gray-500">شامل الضريبة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4 p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg">
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1">تاريخ الإصدار</p>
+                            <p class="font-bold text-sm">15 فبراير 2024</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1">تاريخ الاستحقاق</p>
+                            <p class="font-bold text-sm text-orange-600">25 فبراير 2024</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1">طريقة الدفع</p>
+                            <p class="font-bold text-sm">-</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1">المبلغ قبل الضريبة</p>
+                            <p class="font-bold text-sm">1,565 ر.س</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-2">
+                        <button class="flex-1 bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-lg font-bold transition-colors flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined">payments</span>
+                            ادفع الآن
+                        </button>
+                        <button class="px-6 py-3 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg font-bold transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined">visibility</span>
+                            عرض التفاصيل
+                        </button>
+                        <button class="px-6 py-3 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg font-bold transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined">download</span>
+                            تحميل
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Invoice 2 - Paid -->
+                <div class="bg-white dark:bg-[#1a242f] border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-6 hover:shadow-lg transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-4">
+                            <div class="size-14 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-xl flex items-center justify-center">
+                                <span class="material-symbols-outlined text-2xl">receipt</span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <h3 class="font-bold">فاتورة رقم #INV-2024-0142</h3>
+                                    <span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded">مدفوعة</span>
+                                </div>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">طلب #SUP-2024-0142 - صيدلة (تجديد)</p>
+                            </div>
+                        </div>
+                        <div class="text-left">
+                            <p class="text-2xl font-bold text-green-600 dark:text-green-400">2,000 ر.س</p>
+                            <p class="text-xs text-gray-500">شامل الضريبة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4 p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg">
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1">تاريخ الإصدار</p>
+                            <p class="font-bold text-sm">10 فبراير 2024</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1">تاريخ السداد</p>
+                            <p class="font-bold text-sm text-green-600">11 فبراير 2024</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1">طريقة الدفع</p>
+                            <p class="font-bold text-sm">تحويل بنكي</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1">رقم العملية</p>
+                            <p class="font-bold text-sm">TRX-458962</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-2">
+                        <button class="px-6 py-3 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg font-bold transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined">visibility</span>
+                            عرض التفاصيل
+                        </button>
+                        <button class="px-6 py-3 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg font-bold transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined">download</span>
+                            تحميل الفاتورة
+                        </button>
+                        <button class="px-6 py-3 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg font-bold transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined">description</span>
+                            إيصال الدفع
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Invoice 3 - Paid -->
+                <div class="bg-white dark:bg-[#1a242f] border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-6 hover:shadow-lg transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-4">
+                            <div class="size-14 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-xl flex items-center justify-center">
+                                <span class="material-symbols-outlined text-2xl">receipt</span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <h3 class="font-bold">فاتورة رقم #INV-2024-0125</h3>
+                                    <span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded">مدفوعة</span>
+                                </div>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">طلب #SUP-2024-0125 - تمريض (تسجيل جديد)</p>
+                            </div>
+                        </div>
+                        <div class="text-left">
+                            <p class="text-2xl font-bold text-green-600 dark:text-green-400">1,450 ر.س</p>
+                            <p class="text-xs text-gray-500">شامل الضريبة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4 p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg">
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1">تاريخ الإصدار</p>
+                            <p class="font-bold text-sm">28 يناير 2024</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1">تاريخ السداد</p>
+                            <p class="font-bold text-sm text-green-600">30 يناير 2024</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1">طريقة الدفع</p>
+                            <p class="font-bold text-sm">مدى</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1">رقم العملية</p>
+                            <p class="font-bold text-sm">TRX-445231</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-2">
+                        <button class="px-6 py-3 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg font-bold transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined">visibility</span>
+                            عرض التفاصيل
+                        </button>
+                        <button class="px-6 py-3 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg font-bold transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined">download</span>
+                            تحميل الفاتورة
+                        </button>
+                        <button class="px-6 py-3 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg font-bold transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined">description</span>
+                            إيصال الدفع
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Invoice 4 - Paid (2023) -->
+                <div class="bg-white dark:bg-[#1a242f] border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-6 hover:shadow-lg transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-4">
+                            <div class="size-14 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-xl flex items-center justify-center">
+                                <span class="material-symbols-outlined text-2xl">receipt</span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <h3 class="font-bold">فاتورة رقم #INV-2023-0987</h3>
+                                    <span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded">مدفوعة</span>
+                                </div>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">طلب #SUP-2023-0987 - طب أسنان (تسجيل جديد)</p>
+                            </div>
+                        </div>
+                        <div class="text-left">
+                            <p class="text-2xl font-bold text-green-600 dark:text-green-400">2,300 ر.س</p>
+                            <p class="text-xs text-gray-500">شامل الضريبة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4 p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg">
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1">تاريخ الإصدار</p>
+                            <p class="font-bold text-sm">05 ديسمبر 2023</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1">تاريخ السداد</p>
+                            <p class="font-bold text-sm text-green-600">06 ديسمبر 2023</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1">طريقة الدفع</p>
+                            <p class="font-bold text-sm">فيزا</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1">رقم العملية</p>
+                            <p class="font-bold text-sm">TRX-398745</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-2">
+                        <button class="px-6 py-3 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg font-bold transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined">visibility</span>
+                            عرض التفاصيل
+                        </button>
+                        <button class="px-6 py-3 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg font-bold transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined">download</span>
+                            تحميل الفاتورة
+                        </button>
+                        <button class="px-6 py-3 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg font-bold transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined">description</span>
+                            إيصال الدفع
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Invoice 5 - Paid (Installment) -->
+                <div class="bg-white dark:bg-[#1a242f] border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-6 hover:shadow-lg transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-4">
+                            <div class="size-14 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-xl flex items-center justify-center">
+                                <span class="material-symbols-outlined text-2xl">receipt</span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <h3 class="font-bold">فاتورة رقم #INV-2023-0856-Q3</h3>
+                                    <span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded">مدفوعة</span>
+                                    <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs font-bold rounded">قسط 3/4</span>
+                                </div>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">طلب #SUP-2023-0856 - طب بشري (تسجيل جديد)</p>
+                            </div>
+                        </div>
+                        <div class="text-left">
+                            <p class="text-2xl font-bold text-green-600 dark:text-green-400">1,800 ر.س</p>
+                            <p class="text-xs text-gray-500">القسط الثالث</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4 p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg">
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1">تاريخ الإصدار</p>
+                            <p class="font-bold text-sm">15 يونيو 2023</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1">تاريخ السداد</p>
+                            <p class="font-bold text-sm text-green-600">18 يونيو 2023</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1">طريقة الدفع</p>
+                            <p class="font-bold text-sm">تحويل بنكي</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1">إجمالي الأقساط</p>
+                            <p class="font-bold text-sm">7,200 ر.س</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-gray-500">تقدم خطة التقسيط</span>
+                            <span class="text-xs font-bold text-primary">75%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 overflow-hidden">
+                            <div class="bg-primary h-full rounded-full" style="width: 75%"></div>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 mt-3">
+                            <div class="text-center">
+                                <div class="size-8 bg-green-500 text-white rounded-full flex items-center justify-center mx-auto mb-1">
+                                    <span class="material-symbols-outlined text-xs">check</span>
+                                </div>
+                                <p class="text-xs text-gray-500">قسط 1</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="size-8 bg-green-500 text-white rounded-full flex items-center justify-center mx-auto mb-1">
+                                    <span class="material-symbols-outlined text-xs">check</span>
+                                </div>
+                                <p class="text-xs text-gray-500">قسط 2</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="size-8 bg-green-500 text-white rounded-full flex items-center justify-center mx-auto mb-1">
+                                    <span class="material-symbols-outlined text-xs">check</span>
+                                </div>
+                                <p class="text-xs text-gray-500">قسط 3</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="size-8 bg-gray-200 dark:bg-gray-700 text-gray-400 rounded-full flex items-center justify-center mx-auto mb-1">
+                                    <span class="text-xs font-bold">4</span>
+                                </div>
+                                <p class="text-xs text-gray-500">قسط 4</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-2">
+                        <button class="px-6 py-3 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg font-bold transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined">visibility</span>
+                            عرض التفاصيل
+                        </button>
+                        <button class="px-6 py-3 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg font-bold transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined">download</span>
+                            تحميل الفاتورة
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Payment Methods Info -->
+            <div class="bg-white dark:bg-[#1a242f] border border-[#dbe0e6] dark:border-[#2d3a4a] rounded-xl p-6 mt-8">
+                <h3 class="text-lg font-bold mb-6">طرق الدفع المتاحة</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="flex items-start gap-4 p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg">
+                        <div class="size-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined">credit_card</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm mb-1">بطاقات الائتمان</h4>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">مدى، فيزا، ماستركارد</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start gap-4 p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg">
+                        <div class="size-12 bg-green-500/10 text-green-600 rounded-lg flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined">account_balance</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm mb-1">تحويل بنكي</h4>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">إلى حساب المركز مباشرة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start gap-4 p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg">
+                        <div class="size-12 bg-purple-500/10 text-purple-600 rounded-lg flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined">calendar_month</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm mb-1">الدفع بالتقسيط</h4>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">كل 3 أشهر (حسب التخصص)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

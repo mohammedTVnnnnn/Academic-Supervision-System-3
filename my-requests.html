@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html class="light" dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>طلباتي - منصة الإشراف الأكاديمي</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Cairo", "Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', 'Public Sans', sans-serif;
+        }
+        
+        /* Star Rating Styles */
+        .star-rating {
+            display: inline-flex;
+            gap: 4px;
+            cursor: pointer;
+        }
+        
+        .star {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .star:hover {
+            transform: scale(1.15);
+        }
+        
+        .star.filled {
+            color: #fbbf24;
+        }
+        
+        .star.empty {
+            color: #d1d5db;
+        }
+        
+        /* Modal Animation */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to { 
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .rating-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .rating-badge.rated {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        
+        .dark .rating-badge.rated {
+            background-color: #78350f;
+            color: #fef3c7;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200">
+<div class="flex h-screen overflow-hidden">
+    <!-- Side Navigation (Right Side for RTL) -->
+    <aside class="w-72 bg-white dark:bg-[#1a242f] border-l border-[#dbe0e6] dark:border-[#2d3a4a] flex flex-col h-full">
+        <div class="p-6 flex flex-col gap-8 h-full">
+            <!-- Platform Identity -->
+            <div class="flex items-center gap-3">
+                <div class="bg-primary p-2 rounded-lg text-white">
+                    <span class="material-symbols-outlined">school</span>
+                </div>
+                <h2 class="text-lg font-bold tracking-tight">منصة الإشراف</h2>
+            </div>
+            
+            <!-- User Profile Summary -->
+            <div class="flex items-center gap-3 p-3 bg-primary/5 dark:bg-primary/10 rounded-xl">
+                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuChfBUGIOnn4L4GOywFrMvdbGAtQBYPIeyPgMmV-Q4Ha4fmIeUnXKrhobQSraqUXR82yYu1Qmrt-GHo0YSqSHfPv35UvBAB2OVNODehNPjhRHhednr2YGc_liDq56by90Bqytim_U20ira1oJMr--ZptDYuGkN07JA-DCQr5eDopLcle78lf2WoLv3XTF1_S2yLLXpnc5ls3E-7AADQQdeLiqoJ27ZS_PuOjOHtqroNekrugwtXM16ygZScZi2w0ES7ng07puOOXK0");'></div>
+                <div class="flex flex-col">
+                    <h3 class="text-sm font-bold">أحمد محمد</h3>
+                    <p class="text-[#617589] dark:text-gray-400 text-xs">طالب دراسات عليا</p>
+                </div>
+            </div>
+            
+            <!-- Navigation Links -->
+            <nav class="flex flex-col gap-2 flex-1">
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="Student-board.html">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="font-medium">لوحة التحكم</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white" href="my-requests.html">
+                    <span class="material-symbols-outlined">description</span>
+                    <span class="font-medium">طلباتي</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="invoices.html">
+                    <span class="material-symbols-outlined">receipt_long</span>
+                    <span class="font-medium">فواتيري</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="profile.html">
+                    <span class="material-symbols-outlined">person</span>
+                    <span class="font-medium">الملف الشخصي</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="support.html">
+                    <span class="material-symbols-outlined">support_agent</span>
+                    <span class="font-medium">الدعم الفني</span>
+                </a>
+            </nav>
+            
+            <!-- Logout -->
+            <div class="pt-4 border-t border-gray-100 dark:border-gray-800">
+                <button class="flex items-center gap-3 px-4 py-3 w-full text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-xl transition-colors">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="font-medium">تسجيل الخروج</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+    
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col overflow-y-auto">
+        <!-- Top Header -->
+        <header class="h-16 border-b border-[#dbe0e6] dark:border-[#2d3a4a] bg-white/80 dark:bg-[#1a242f]/80 backdrop-blur-md px-8 flex items-center justify-between sticky top-0 z-10">
+            <h1 class="text-xl font-bold">طلباتي</h1>
+            <div class="flex items-center gap-4">
+                <button class="size-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 relative">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full"></span>
+                </button>
+                <button class="size-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
+                    <span class="material-symbols-outlined">settings</span>
+                </button>
+            </div>
+        </header>
+        
+        <div class="p-8 max-w-7xl mx-auto w-full">
+            <!-- Section Header -->
+            <div class="mb-8 flex items-center justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold tracking-tight mb-2">سجل طلبات الإشراف الأكاديمي</h2>
+                    <p class="text-[#617589] dark:text-gray-400">عرض وتتبع جميع طلباتك السابقة والحالية</p>
+                </div>
+                <button class="bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-lg font-bold flex items-center gap-2 transition-all hover:shadow-lg">
+                    <span class="material-symbols-outlined">add</span>
+                    طلب جديد
+                </button>
+            </div>
+            
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-white dark:bg-[#1a242f] p-5 rounded-xl border border-[#dbe0e6] dark:border-[#2d3a4a]">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[#617589] dark:text-gray-400 text-sm font-medium">مجموع الطلبات</span>
+                        <span class="material-symbols-outlined text-primary">description</span>
+                    </div>
+                    <p class="text-3xl font-bold">8</p>
+                </div>
+                <div class="bg-white dark:bg-[#1a242f] p-5 rounded-xl border border-[#dbe0e6] dark:border-[#2d3a4a]">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[#617589] dark:text-gray-400 text-sm font-medium">قيد المعالجة</span>
+                        <span class="material-symbols-outlined text-yellow-600">pending</span>
+                    </div>
+                    <p class="text-3xl font-bold">3</p>
+                </div>
+                <div class="bg-white dark:bg-[#1a242f] p-5 rounded-xl border border-[#dbe0e6] dark:border-[#2d3a4a]">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[#617589] dark:text-gray-400 text-sm font-medium">مكتملة</span>
+                        <span class="material-symbols-outlined text-green-600">check_circle</span>
+                    </div>
+                    <p class="text-3xl font-bold">4</p>
+                </div>
+                <div class="bg-white dark:bg-[#1a242f] p-5 rounded-xl border border-[#dbe0e6] dark:border-[#2d3a4a]">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[#617589] dark:text-gray-400 text-sm font-medium">مرفوضة</span>
+                        <span class="material-symbols-outlined text-red-600">cancel</span>
+                    </div>
+                    <p class="text-3xl font-bold">1</p>
+                </div>
+            </div>
+            
+            <!-- Filters -->
+            <div class="bg-white dark:bg-[#1a242f] rounded-xl border border-[#dbe0e6] dark:border-[#2d3a4a] p-4 mb-6">
+                <div class="flex flex-wrap gap-3 items-center">
+                    <button class="px-4 py-2 bg-primary text-white rounded-lg text-sm font-bold transition-all">
+                        الكل
+                    </button>
+                    <button class="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg text-sm font-bold transition-all">
+                        قيد المراجعة
+                    </button>
+                    <button class="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg text-sm font-bold transition-all">
+                        معتمدة
+                    </button>
+                    <button class="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg text-sm font-bold transition-all">
+                        مكتملة
+                    </button>
+                    <button class="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg text-sm font-bold transition-all">
+                        تحتاج تجديد
+                    </button>
+                    <button class="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg text-sm font-bold transition-all">
+                        مرفوضة
+                    </button>
+                    <div class="mr-auto flex gap-2">
+                        <input class="px-4 py-2 border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder="بحث برقم الطلب..." type="text"/>
+                        <button class="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg transition-all">
+                            <span class="material-symbols-outlined text-sm">search</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Requests Table -->
+            <div class="bg-white dark:bg-[#1a242f] rounded-xl border border-[#dbe0e6] dark:border-[#2d3a4a] overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-700">
+                            <tr>
+                                <th class="px-6 py-4 text-right text-xs font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">رقم الطلب</th>
+                                <th class="px-6 py-4 text-right text-xs font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">البرنامج</th>
+                                <th class="px-6 py-4 text-right text-xs font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">النوع</th>
+                                <th class="px-6 py-4 text-right text-xs font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">تاريخ التقديم</th>
+                                <th class="px-6 py-4 text-right text-xs font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">الحالة</th>
+                                <th class="px-6 py-4 text-right text-xs font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">التقدم</th>
+                                <th class="px-6 py-4 text-right text-xs font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                            <!-- طلب 1: قيد المراجعة -->
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-primary text-sm">tag</span>
+                                        <span class="font-mono text-sm font-bold">#SUP-2024-1234</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-sm">علوم الحاسب</span>
+                                        <span class="text-xs text-gray-500">معادلة خطة أمريكية</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs font-bold rounded">تسجيل جديد</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">15 يناير 2024</td>
+                                <td class="px-6 py-4">
+                                    <span class="px-3 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 text-xs font-bold rounded-full flex items-center gap-1 w-fit">
+                                        <span class="material-symbols-outlined text-sm">pending</span>
+                                        قيد المراجعة
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2 overflow-hidden">
+                                            <div class="bg-yellow-500 h-full rounded-full transition-all duration-300" style="width: 35%"></div>
+                                        </div>
+                                        <span class="text-xs font-bold text-gray-500">35%</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors" title="عرض التفاصيل">
+                                            <span class="material-symbols-outlined text-sm">visibility</span>
+                                        </button>
+                                        <button class="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors" title="تتبع الحالة">
+                                            <span class="material-symbols-outlined text-sm">track_changes</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <!-- طلب 2: معتمدة -->
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-primary text-sm">tag</span>
+                                        <span class="font-mono text-sm font-bold">#SUP-2024-0987</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-sm">إدارة أعمال</span>
+                                        <span class="text-xs text-gray-500">خطة مطبقة في بريطانيا</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded">انتقال بين جامعات</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">28 ديسمبر 2023</td>
+                                <td class="px-6 py-4">
+                                    <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs font-bold rounded-full flex items-center gap-1 w-fit">
+                                        <span class="material-symbols-outlined text-sm">verified</span>
+                                        معتمدة
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2 overflow-hidden">
+                                            <div class="bg-blue-500 h-full rounded-full transition-all duration-300" style="width: 85%"></div>
+                                        </div>
+                                        <span class="text-xs font-bold text-gray-500">85%</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors" title="عرض التفاصيل">
+                                            <span class="material-symbols-outlined text-sm">visibility</span>
+                                        </button>
+                                        <button class="p-2 text-green-600 hover:bg-green-50 dark:hover:bg-green-900/20 rounded-lg transition-colors" title="تحميل الخطاب">
+                                            <span class="material-symbols-outlined text-sm">download</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <!-- طلب 3: مكتمل (مع تقييم) -->
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-primary text-sm">tag</span>
+                                        <span class="font-mono text-sm font-bold">#SUP-2023-1456</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-sm">هندسة كهربائية</span>
+                                        <span class="text-xs text-gray-500">معادلة خطة كندية</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 text-xs font-bold rounded">تجديد</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">10 نوفمبر 2023</td>
+                                <td class="px-6 py-4">
+                                    <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded-full flex items-center gap-1 w-fit">
+                                        <span class="material-symbols-outlined text-sm">check_circle</span>
+                                        مكتمل
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2 overflow-hidden">
+                                            <div class="bg-green-500 h-full rounded-full transition-all duration-300" style="width: 100%"></div>
+                                        </div>
+                                        <span class="text-xs font-bold text-gray-500">100%</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors" title="عرض التفاصيل">
+                                            <span class="material-symbols-outlined text-sm">visibility</span>
+                                        </button>
+                                        <button class="p-2 text-green-600 hover:bg-green-50 dark:hover:bg-green-900/20 rounded-lg transition-colors" title="تحميل الخطاب">
+                                            <span class="material-symbols-outlined text-sm">download</span>
+                                        </button>
+                                        <button class="p-2 text-yellow-600 hover:bg-yellow-50 dark:hover:bg-yellow-900/20 rounded-lg transition-colors open-rating-modal" data-request-id="SUP-2023-1456" data-request-name="هندسة كهربائية" title="تقييم الخدمة">
+                                            <span class="material-symbols-outlined text-sm">star</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <!-- طلب 4: مكتمل ومُقيّم -->
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-primary text-sm">tag</span>
+                                        <span class="font-mono text-sm font-bold">#SUP-2023-0892</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-sm">طب الأسنان</span>
+                                        <span class="text-xs text-gray-500">خطة مطبقة في ألمانيا</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs font-bold rounded">تسجيل جديد</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">05 أكتوبر 2023</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-col gap-1">
+                                        <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded-full flex items-center gap-1 w-fit">
+                                            <span class="material-symbols-outlined text-sm">check_circle</span>
+                                            مكتمل
+                                        </span>
+                                        <span class="rating-badge rated">
+                                            <span class="material-symbols-outlined" style="font-size: 14px; color: #fbbf24;">star</span>
+                                            5.0 / 5
+                                        </span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2 overflow-hidden">
+                                            <div class="bg-green-500 h-full rounded-full transition-all duration-300" style="width: 100%"></div>
+                                        </div>
+                                        <span class="text-xs font-bold text-gray-500">100%</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors" title="عرض التفاصيل">
+                                            <span class="material-symbols-outlined text-sm">visibility</span>
+                                        </button>
+                                        <button class="p-2 text-green-600 hover:bg-green-50 dark:hover:bg-green-900/20 rounded-lg transition-colors" title="تحميل الخطاب">
+                                            <span class="material-symbols-outlined text-sm">download</span>
+                                        </button>
+                                        <button class="p-2 text-gray-400 cursor-not-allowed" title="تم التقييم مسبقاً" disabled>
+                                            <span class="material-symbols-outlined text-sm">star</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <!-- طلب 5: قيد المراجعة -->
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-primary text-sm">tag</span>
+                                        <span class="font-mono text-sm font-bold">#SUP-2024-0245</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-sm">هندسة معمارية</span>
+                                        <span class="text-xs text-gray-500">معادلة خطة أسترالية</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs font-bold rounded">تسجيل جديد</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">18 يناير 2024</td>
+                                <td class="px-6 py-4">
+                                    <span class="px-3 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 text-xs font-bold rounded-full flex items-center gap-1 w-fit">
+                                        <span class="material-symbols-outlined text-sm">pending</span>
+                                        قيد المراجعة
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2 overflow-hidden">
+                                            <div class="bg-yellow-500 h-full rounded-full transition-all duration-300" style="width: 15%"></div>
+                                        </div>
+                                        <span class="text-xs font-bold text-gray-500">15%</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors" title="عرض التفاصيل">
+                                            <span class="material-symbols-outlined text-sm">visibility</span>
+                                        </button>
+                                        <button class="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors" title="تتبع الحالة">
+                                            <span class="material-symbols-outlined text-sm">track_changes</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <!-- طلب 6: تحتاج تجديد -->
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-primary text-sm">tag</span>
+                                        <span class="font-mono text-sm font-bold">#SUP-2022-1289</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-sm">علم النفس</span>
+                                        <span class="text-xs text-gray-500">خطة مطبقة في اليابان</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs font-bold rounded">تسجيل جديد</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">12 سبتمبر 2022</td>
+                                <td class="px-6 py-4">
+                                    <span class="px-3 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400 text-xs font-bold rounded-full flex items-center gap-1 w-fit">
+                                        <span class="material-symbols-outlined text-sm">schedule</span>
+                                        تحتاج تجديد
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2 overflow-hidden">
+                                            <div class="bg-orange-500 h-full rounded-full transition-all duration-300" style="width: 100%"></div>
+                                        </div>
+                                        <span class="text-xs font-bold text-gray-500">100%</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors" title="عرض التفاصيل">
+                                            <span class="material-symbols-outlined text-sm">visibility</span>
+                                        </button>
+                                        <button class="p-2 text-green-600 hover:bg-green-50 dark:hover:bg-green-900/20 rounded-lg transition-colors" title="تحميل الخطاب">
+                                            <span class="material-symbols-outlined text-sm">download</span>
+                                        </button>
+                                        <button class="p-2 bg-orange-600 text-white hover:bg-orange-700 rounded-lg transition-colors font-bold text-xs px-3">
+                                            جدد الآن
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <!-- طلب 7: مرفوض -->
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-primary text-sm">tag</span>
+                                        <span class="font-mono text-sm font-bold">#SUP-2024-0078</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-sm">العلاج الطبيعي</span>
+                                        <span class="text-xs text-gray-500">خطة مطبقة في السعودية</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs font-bold rounded">تسجيل جديد</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">08 يناير 2024</td>
+                                <td class="px-6 py-4">
+                                    <span class="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 text-xs font-bold rounded-full flex items-center gap-1 w-fit">
+                                        <span class="material-symbols-outlined text-sm">cancel</span>
+                                        مرفوض
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2 overflow-hidden">
+                                            <div class="bg-gray-400 h-full rounded-full transition-all duration-300" style="width: 20%"></div>
+                                        </div>
+                                        <span class="text-xs font-bold text-gray-500">20%</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors" title="عرض سبب الرفض">
+                                            <span class="material-symbols-outlined text-sm">info</span>
+                                        </button>
+                                        <button class="p-2 bg-primary text-white hover:bg-primary/90 rounded-lg transition-colors font-bold text-xs px-3">
+                                            أعد التقديم
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <!-- طلب 8: مكتمل -->
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-primary text-sm">tag</span>
+                                        <span class="font-mono text-sm font-bold">#SUP-2023-0623</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-sm">صيدلة</span>
+                                        <span class="text-xs text-gray-500">خطة مطبقة في السودان</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 text-xs font-bold rounded">تجديد</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">22 يوليو 2023</td>
+                                <td class="px-6 py-4">
+                                    <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded-full flex items-center gap-1 w-fit">
+                                        <span class="material-symbols-outlined text-sm">check_circle</span>
+                                        مكتمل
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2 overflow-hidden">
+                                            <div class="bg-green-500 h-full rounded-full transition-all duration-300" style="width: 100%"></div>
+                                        </div>
+                                        <span class="text-xs font-bold text-gray-500">100%</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors" title="عرض التفاصيل">
+                                            <span class="material-symbols-outlined text-sm">visibility</span>
+                                        </button>
+                                        <button class="p-2 text-green-600 hover:bg-green-50 dark:hover:bg-green-900/20 rounded-lg transition-colors" title="تحميل الخطاب">
+                                            <span class="material-symbols-outlined text-sm">download</span>
+                                        </button>
+                                        <button class="p-2 text-yellow-600 hover:bg-yellow-50 dark:hover:bg-yellow-900/20 rounded-lg transition-colors open-rating-modal" data-request-id="SUP-2023-0623" data-request-name="صيدلة" title="تقييم الخدمة">
+                                            <span class="material-symbols-outlined text-sm">star</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Empty State Example (Hidden by default, shown when no requests) -->
+            <div class="bg-white dark:bg-[#1a242f] rounded-xl border border-[#dbe0e6] dark:border-[#2d3a4a] p-12 text-center hidden">
+                <div class="max-w-md mx-auto">
+                    <div class="size-20 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="material-symbols-outlined text-4xl text-gray-400">description</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">لا توجد طلبات حالياً</h3>
+                    <p class="text-[#617589] dark:text-gray-400 mb-6">
+                        لم تقم بتقديم أي طلب إشراف أكاديمي بعد. ابدأ الآن بتقديم طلبك الأول!
+                    </p>
+                    <button class="bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-lg font-bold inline-flex items-center gap-2 transition-all">
+                        <span class="material-symbols-outlined">add</span>
+                        تقديم طلب جديد
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Rating Modal -->
+<div id="ratingModal" class="modal">
+    <div class="modal-content bg-white dark:bg-[#1a242f] rounded-2xl p-8 max-w-md w-full mx-4 border border-[#dbe0e6] dark:border-[#2d3a4a] shadow-2xl">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between mb-6">
+            <h3 class="text-xl font-bold">تقييم الخدمة</h3>
+            <button class="close-modal p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors">
+                <span class="material-symbols-outlined text-gray-600 dark:text-gray-400">close</span>
+            </button>
+        </div>
+        
+        <!-- Request Info -->
+        <div class="bg-primary/5 dark:bg-primary/10 rounded-xl p-4 mb-6">
+            <div class="flex items-center gap-2 mb-2">
+                <span class="material-symbols-outlined text-primary text-sm">tag</span>
+                <span id="modalRequestId" class="font-mono text-sm font-bold"></span>
+            </div>
+            <p id="modalRequestName" class="text-sm text-gray-600 dark:text-gray-400"></p>
+        </div>
+        
+        <!-- Rating Stars -->
+        <div class="mb-6">
+            <label class="block text-sm font-bold mb-3">تقييمك للخدمة</label>
+            <div class="flex justify-center gap-3 mb-2">
+                <button class="star-button" data-rating="1">
+                    <span class="material-symbols-outlined star empty text-4xl">star</span>
+                </button>
+                <button class="star-button" data-rating="2">
+                    <span class="material-symbols-outlined star empty text-4xl">star</span>
+                </button>
+                <button class="star-button" data-rating="3">
+                    <span class="material-symbols-outlined star empty text-4xl">star</span>
+                </button>
+                <button class="star-button" data-rating="4">
+                    <span class="material-symbols-outlined star empty text-4xl">star</span>
+                </button>
+                <button class="star-button" data-rating="5">
+                    <span class="material-symbols-outlined star empty text-4xl">star</span>
+                </button>
+            </div>
+            <p id="ratingText" class="text-center text-sm text-gray-500 dark:text-gray-400">اضغط على النجوم للتقييم</p>
+        </div>
+        
+        <!-- Comment -->
+        <div class="mb-6">
+            <label class="block text-sm font-bold mb-2">ملاحظاتك (اختياري)</label>
+            <textarea id="ratingComment" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-primary transition-all" rows="4" placeholder="شاركنا رأيك حول الخدمة المقدمة..."></textarea>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="flex gap-3">
+            <button class="close-modal flex-1 px-6 py-3 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg font-bold hover:bg-gray-200 dark:hover:bg-gray-700 transition-all">
+                إلغاء
+            </button>
+            <button id="submitRating" class="flex-1 px-6 py-3 bg-primary text-white rounded-lg font-bold hover:bg-primary/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                إرسال التقييم
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Rating Modal Functionality
+    const ratingModal = document.getElementById('ratingModal');
+    const openRatingButtons = document.querySelectorAll('.open-rating-modal');
+    const closeModalButtons = document.querySelectorAll('.close-modal');
+    const starButtons = document.querySelectorAll('.star-button');
+    const submitRatingButton = document.getElementById('submitRating');
+    const ratingText = document.getElementById('ratingText');
+    const modalRequestId = document.getElementById('modalRequestId');
+    const modalRequestName = document.getElementById('modalRequestName');
+    const ratingComment = document.getElementById('ratingComment');
+    
+    let currentRating = 0;
+    let currentRequestId = '';
+    
+    const ratingLabels = {
+        1: 'سيء جداً 😞',
+        2: 'سيء 😕',
+        3: 'مقبول 😐',
+        4: 'جيد 😊',
+        5: 'ممتاز 🌟'
+    };
+    
+    // Open Modal
+    openRatingButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            currentRequestId = button.dataset.requestId;
+            const requestName = button.dataset.requestName;
+            
+            modalRequestId.textContent = `#${currentRequestId}`;
+            modalRequestName.textContent = requestName;
+            
+            // Reset modal
+            currentRating = 0;
+            resetStars();
+            ratingComment.value = '';
+            submitRatingButton.disabled = true;
+            ratingText.textContent = 'اضغط على النجوم للتقييم';
+            
+            ratingModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+    });
+    
+    // Close Modal
+    closeModalButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            ratingModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+    });
+    
+    // Close on outside click
+    ratingModal.addEventListener('click', (e) => {
+        if (e.target === ratingModal) {
+            ratingModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    });
+    
+    // Star Rating
+    starButtons.forEach((button, index) => {
+        button.addEventListener('click', () => {
+            currentRating = parseInt(button.dataset.rating);
+            updateStars(currentRating);
+            ratingText.textContent = ratingLabels[currentRating];
+            submitRatingButton.disabled = false;
+        });
+        
+        button.addEventListener('mouseenter', () => {
+            const rating = parseInt(button.dataset.rating);
+            updateStars(rating, true);
+        });
+    });
+    
+    document.querySelector('.modal-content').addEventListener('mouseleave', () => {
+        if (currentRating > 0) {
+            updateStars(currentRating);
+        } else {
+            resetStars();
+        }
+    });
+    
+    function updateStars(rating, isHover = false) {
+        starButtons.forEach((button, index) => {
+            const star = button.querySelector('.star');
+            if (index < rating) {
+                star.classList.remove('empty');
+                star.classList.add('filled');
+            } else {
+                star.classList.remove('filled');
+                star.classList.add('empty');
+            }
+        });
+    }
+    
+    function resetStars() {
+        starButtons.forEach(button => {
+            const star = button.querySelector('.star');
+            star.classList.remove('filled');
+            star.classList.add('empty');
+        });
+    }
+    
+    // Submit Rating
+    submitRatingButton.addEventListener('click', () => {
+        const comment = ratingComment.value.trim();
+        
+        // Here you would send the rating to your backend
+        console.log({
+            requestId: currentRequestId,
+            rating: currentRating,
+            comment: comment
+        });
+        
+        // Show success message
+        alert(`تم إرسال تقييمك بنجاح!\nالتقييم: ${currentRating}/5 نجوم${comment ? '\nالملاحظات: ' + comment : ''}`);
+        
+        // Close modal
+        ratingModal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+        
+        // Update UI to show rating submitted (you would do this after backend confirmation)
+        // This is just a demo
+    });
+</script>
+</body>
+</html>

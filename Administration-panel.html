@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>لوحة التحكم - إدارة الإشراف الأكاديمي</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111418] dark:text-white transition-colors duration-300">
+<div class="flex min-h-screen">
+<!-- Sidebar (Right) -->
+<aside class="w-72 bg-white dark:bg-[#1a2632] border-l border-[#dbe0e6] dark:border-slate-700 flex flex-col h-screen sticky top-0">
+<div class="p-6 flex flex-col h-full">
+<!-- User Profile Header -->
+<div class="flex items-center gap-3 mb-10">
+<div class="size-12 rounded-full bg-cover bg-center border-2 border-primary/20" data-alt="صورة الملف الشخصي لمدير النظام" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCk_Js6RVPD-VjTCYNDlo5Pzgq2yUpyaNhmNQ-cRlqGLK4ZFTm4xehvpXx98zoyoQkEg9I-n6dEqe8tqNCQlDJoQbX2aWrtghkcaZnKpHIn_j8-lvQjW0xNaYHTvjaBU39cnWmXiWXw5wZ26lwEm7AgpG1DXTR4gDkLZ2yMQjnrwyRMINHEO5mUJQoRXPkOScOcJwQ-5CWxzm6__ycuZHdXdjZH2PWs7eSROYKVNMdUWZR_bqMoillAT0e3sOqcPQTtt8mu4oaWTyI");'></div>
+<div class="flex flex-col">
+<h1 class="text-[#111418] dark:text-white text-base font-bold leading-none">نظام الإشراف الأكاديمي</h1>
+<p class="text-[#617589] dark:text-slate-400 text-xs mt-1">مدير النظام (أدمن)</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-2 flex-grow">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white shadow-lg shadow-primary/20 transition-all" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="text-sm font-medium">لوحة التحكم</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined text-xl">description</span>
+<span class="text-sm font-medium">الطلبات الحالية</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined text-xl">payments</span>
+<span class="text-sm font-medium">المدفوعات</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined text-xl">bar_chart</span>
+<span class="text-sm font-medium">التقارير الإحصائية</span>
+</a>
+<div class="my-4 border-t border-[#f0f2f4] dark:border-slate-700"></div>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#617589] dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span class="text-sm font-medium">الإعدادات</span>
+</a>
+</nav>
+<!-- Logout -->
+<button class="flex items-center gap-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 transition-all mt-auto">
+<span class="material-symbols-outlined text-xl">logout</span>
+<span class="text-sm font-medium">تسجيل الخروج</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col max-w-full overflow-hidden">
+<!-- Header / Top Nav -->
+<header class="flex items-center justify-between px-8 py-4 bg-white dark:bg-[#1a2632] border-b border-[#f0f2f4] dark:border-slate-700 sticky top-0 z-10">
+<div class="flex items-center gap-6">
+<h2 class="text-[#111418] dark:text-white text-xl font-bold tracking-tight">نظرة عامة</h2>
+<div class="relative w-72">
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-[#617589]">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="block w-full pr-10 pl-3 py-2 bg-[#f0f2f4] dark:bg-slate-800 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary dark:text-white placeholder:text-[#617589]" placeholder="بحث عن طلب أو طالب..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="size-10 flex items-center justify-center rounded-lg bg-[#f0f2f4] dark:bg-slate-800 text-[#111418] dark:text-white hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-6 w-px bg-[#dbe0e6] dark:bg-slate-700 mx-2"></div>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-[#f0f2f4] dark:hover:bg-slate-800 transition-colors">
+<div class="size-8 rounded-full bg-primary flex items-center justify-center text-white font-bold text-xs">م</div>
+<span class="text-sm font-medium hidden md:inline">محمد الهاشمي</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+</header>
+<div class="p-8 space-y-8">
+<!-- KPI Cards Section -->
+<section>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- KPI Card 1 -->
+<div class="bg-white dark:bg-[#1a2632] p-6 rounded-xl border border-[#dbe0e6] dark:border-slate-700 shadow-sm">
+<div class="flex items-start justify-between mb-4">
+<div class="p-2 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">groups</span>
+</div>
+<span class="text-[#078838] text-xs font-bold bg-[#078838]/10 px-2 py-1 rounded-full">+12%</span>
+</div>
+<p class="text-[#617589] dark:text-slate-400 text-sm font-medium">إجمالي الطلبات</p>
+<h3 class="text-[#111418] dark:text-white text-2xl font-bold mt-1">1,248</h3>
+</div>
+<!-- KPI Card 2 -->
+<div class="bg-white dark:bg-[#1a2632] p-6 rounded-xl border border-[#dbe0e6] dark:border-slate-700 shadow-sm">
+<div class="flex items-start justify-between mb-4">
+<div class="p-2 bg-amber-500/10 rounded-lg text-amber-500">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+<span class="text-amber-600 text-xs font-bold bg-amber-600/10 px-2 py-1 rounded-full">تنبيه</span>
+</div>
+<p class="text-[#617589] dark:text-slate-400 text-sm font-medium">قيد المراجعة</p>
+<h3 class="text-[#111418] dark:text-white text-2xl font-bold mt-1">42</h3>
+</div>
+<!-- KPI Card 3 -->
+<div class="bg-white dark:bg-[#1a2632] p-6 rounded-xl border border-[#dbe0e6] dark:border-slate-700 shadow-sm">
+<div class="flex items-start justify-between mb-4">
+<div class="p-2 bg-blue-500/10 rounded-lg text-blue-500">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="text-[#078838] text-xs font-bold bg-[#078838]/10 px-2 py-1 rounded-full">+18%</span>
+</div>
+<p class="text-[#617589] dark:text-slate-400 text-sm font-medium">بانتظار الدفع</p>
+<h3 class="text-[#111418] dark:text-white text-2xl font-bold mt-1">156</h3>
+</div>
+<!-- KPI Card 4 -->
+<div class="bg-white dark:bg-[#1a2632] p-6 rounded-xl border border-[#dbe0e6] dark:border-slate-700 shadow-sm">
+<div class="flex items-start justify-between mb-4">
+<div class="p-2 bg-emerald-500/10 rounded-lg text-emerald-500">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+<span class="text-emerald-600 text-xs font-bold bg-emerald-600/10 px-2 py-1 rounded-full">مكتمل</span>
+</div>
+<p class="text-[#617589] dark:text-slate-400 text-sm font-medium">الطلبات المكتملة</p>
+<h3 class="text-[#111418] dark:text-white text-2xl font-bold mt-1">1,050</h3>
+</div>
+</div>
+</section>
+<!-- Data Table Section -->
+<section class="bg-white dark:bg-[#1a2632] rounded-xl border border-[#dbe0e6] dark:border-slate-700 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-[#f0f2f4] dark:border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="text-lg font-bold text-[#111418] dark:text-white">طلبات الالتحاق الأخيرة</h2>
+<p class="text-sm text-[#617589] dark:text-slate-400">إدارة ومراجعة طلبات الإشراف الأكاديمي الجديدة</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#f0f2f4] dark:bg-slate-800 text-sm font-bold text-[#111418] dark:text-white hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+                                تصفية
+                            </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-white text-sm font-bold shadow-md shadow-primary/20 hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-lg">add</span>
+                                طلب جديد
+                            </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-right border-collapse">
+<thead>
+<tr class="bg-[#f9fafb] dark:bg-slate-800/50">
+<th class="px-6 py-4 text-sm font-semibold text-[#111418] dark:text-white border-b border-[#f0f2f4] dark:border-slate-700">اسم الطالب</th>
+<th class="px-6 py-4 text-sm font-semibold text-[#111418] dark:text-white border-b border-[#f0f2f4] dark:border-slate-700">البرنامج الأكاديمي</th>
+<th class="px-6 py-4 text-sm font-semibold text-[#111418] dark:text-white border-b border-[#f0f2f4] dark:border-slate-700 text-center">تاريخ التقديم</th>
+<th class="px-6 py-4 text-sm font-semibold text-[#111418] dark:text-white border-b border-[#f0f2f4] dark:border-slate-700 text-center">حالة الطلب</th>
+<th class="px-6 py-4 text-sm font-semibold text-[#111418] dark:text-white border-b border-[#f0f2f4] dark:border-slate-700 text-left">الإجراءات</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#f0f2f4] dark:divide-slate-700">
+<!-- Row 1 -->
+<tr class="hover:bg-gray-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-200 flex items-center justify-center font-bold text-xs">أ م</div>
+<span class="text-sm font-medium">أحمد محمد بن علي</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-[#617589] dark:text-slate-400">ماجستير هندسة البرمجيات</td>
+<td class="px-6 py-5 text-sm text-[#617589] dark:text-slate-400 text-center">2023-11-12</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-500">
+<span class="size-1.5 rounded-full bg-amber-500 ml-2"></span>
+                                            قيد المراجعة
+                                        </span>
+</td>
+<td class="px-6 py-5 text-left">
+<button class="text-primary font-bold text-sm hover:underline">عرض التفاصيل</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-gray-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-200 flex items-center justify-center font-bold text-xs">س ع</div>
+<span class="text-sm font-medium">سارة عبدالعزيز القحطاني</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-[#617589] dark:text-slate-400">دكتوراه إدارة الأعمال</td>
+<td class="px-6 py-5 text-sm text-[#617589] dark:text-slate-400 text-center">2023-11-10</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-500">
+<span class="size-1.5 rounded-full bg-blue-500 ml-2"></span>
+                                            مقبول - بانتظار الدفع
+                                        </span>
+</td>
+<td class="px-6 py-5 text-left">
+<button class="text-primary font-bold text-sm hover:underline">عرض التفاصيل</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-gray-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-200 flex items-center justify-center font-bold text-xs">خ ع</div>
+<span class="text-sm font-medium">خالد عمر العتيبي</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-[#617589] dark:text-slate-400">بكالوريوس علوم الحاسب</td>
+<td class="px-6 py-5 text-sm text-[#617589] dark:text-slate-400 text-center">2023-11-05</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-500">
+<span class="size-1.5 rounded-full bg-emerald-500 ml-2"></span>
+                                            مكتمل
+                                        </span>
+</td>
+<td class="px-6 py-5 text-left">
+<button class="text-primary font-bold text-sm hover:underline">عرض التفاصيل</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-gray-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-200 flex items-center justify-center font-bold text-xs">ر ح</div>
+<span class="text-sm font-medium">ريم حسن العمري</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-[#617589] dark:text-slate-400">ماجستير الذكاء الاصطناعي</td>
+<td class="px-6 py-5 text-sm text-[#617589] dark:text-slate-400 text-center">2023-11-04</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-500">
+<span class="size-1.5 rounded-full bg-amber-500 ml-2"></span>
+                                            قيد المراجعة
+                                        </span>
+</td>
+<td class="px-6 py-5 text-left">
+<button class="text-primary font-bold text-sm hover:underline">عرض التفاصيل</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-gray-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-200 flex items-center justify-center font-bold text-xs">م إ</div>
+<span class="text-sm font-medium">محمد إبراهيم الزهراني</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-[#617589] dark:text-slate-400">دكتوراه النظم الأمنية</td>
+<td class="px-6 py-5 text-sm text-[#617589] dark:text-slate-400 text-center">2023-11-01</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-500">
+<span class="size-1.5 rounded-full bg-blue-500 ml-2"></span>
+                                            مقبول - بانتظار الدفع
+                                        </span>
+</td>
+<td class="px-6 py-5 text-left">
+<button class="text-primary font-bold text-sm hover:underline">عرض التفاصيل</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-6 bg-[#f9fafb] dark:bg-slate-800/50 flex items-center justify-between border-t border-[#f0f2f4] dark:border-slate-700">
+<span class="text-xs text-[#617589] dark:text-slate-400">عرض 1 إلى 5 من إجمالي 1,248 طلب</span>
+<div class="flex items-center gap-1">
+<button class="size-8 flex items-center justify-center rounded border border-[#dbe0e6] dark:border-slate-700 bg-white dark:bg-slate-900 text-[#617589] hover:bg-gray-50 transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded border border-primary bg-primary text-white text-xs font-bold">1</button>
+<button class="size-8 flex items-center justify-center rounded border border-[#dbe0e6] dark:border-slate-700 bg-white dark:bg-slate-900 text-[#617589] text-xs hover:bg-gray-50 transition-colors">2</button>
+<button class="size-8 flex items-center justify-center rounded border border-[#dbe0e6] dark:border-slate-700 bg-white dark:bg-slate-900 text-[#617589] text-xs hover:bg-gray-50 transition-colors">3</button>
+<button class="size-8 flex items-center justify-center rounded border border-[#dbe0e6] dark:border-slate-700 bg-white dark:bg-slate-900 text-[#617589] hover:bg-gray-50 transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer -->
+<footer class="mt-auto p-8 text-center text-xs text-[#617589] dark:text-slate-500 border-t border-[#f0f2f4] dark:border-slate-800">
+                © 2023 منصة الإشراف الأكاديمي. جميع الحقوق محفوظة.
+            </footer>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html class="light" dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>تسجيل الدخول - مركز المستقبل للتدريب الصحي</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #137fec 0%, #0a5bb8 100%);
+        }
+        .login-container {
+            min-height: 100vh;
+        }
+        .illustration-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        input:focus {
+            outline: none;
+            border-color: #137fec;
+            box-shadow: 0 0 0 3px rgba(19, 127, 236, 0.1);
+        }
+        .password-toggle {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111418] dark:text-white">
+
+<!-- Small Header -->
+<header class="bg-white dark:bg-[#1a2632] border-b border-[#dbe0e6] dark:border-slate-700 sticky top-0 z-50 shadow-sm">
+    <div class="container mx-auto px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <div class="size-10  rounded-lg flex items-center justify-center text-white font-bold text-lg">
+                                                        <img src="logo.png" alt="logo">
+                </div>
+                <div>
+                    <h1 class="text-[#111418] dark:text-white text-base font-bold leading-tight">مركز المستقبل</h1>
+                    <p class="text-[#617589] dark:text-slate-400 text-xs">للتدريب الصحي</p>
+                </div>
+            </div>
+
+            <!-- Back to Home -->
+            <a href="index.html" class="flex items-center gap-2 text-sm text-[#617589] dark:text-slate-400 hover:text-primary transition-colors font-medium">
+                <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                العودة للموقع الرئيسي
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- Login Container -->
+<div class="login-container flex items-center">
+    <div class="container mx-auto px-6 lg:px-8 py-12">
+        <div class="grid lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
+            
+            <!-- Left Side - Welcome Message & Illustration -->
+            <div class="hidden lg:block">
+                <div class="space-y-8">
+                    <!-- Welcome Message -->
+                    <div>
+                        <h1 class="text-4xl lg:text-5xl font-bold text-[#111418] dark:text-white mb-4 leading-tight">
+                            مرحباً بعودتك!
+                        </h1>
+                        <p class="text-lg text-[#617589] dark:text-slate-400 leading-relaxed">
+                            سجّل دخولك للوصول إلى حسابك ومتابعة طلب الإشراف الأكاديمي والاستفادة من جميع خدمات المنصة.
+                        </p>
+                    </div>
+
+                    <!-- Features List -->
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-5 bg-white dark:bg-[#1a2632] rounded-xl border border-[#dbe0e6] dark:border-slate-700 shadow-sm">
+                            <div class="size-12 bg-blue-50 dark:bg-blue-900/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-primary text-2xl">dashboard</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-[#111418] dark:text-white mb-1">لوحة تحكم شاملة</h3>
+                                <p class="text-sm text-[#617589] dark:text-slate-400">تابع حالة طلبك وجميع التفاصيل من مكان واحد</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-5 bg-white dark:bg-[#1a2632] rounded-xl border border-[#dbe0e6] dark:border-slate-700 shadow-sm">
+                            <div class="size-12 bg-green-50 dark:bg-green-900/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-green-600 text-2xl">notifications_active</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-[#111418] dark:text-white mb-1">إشعارات فورية</h3>
+                                <p class="text-sm text-[#617589] dark:text-slate-400">احصل على تحديثات مباشرة عند كل خطوة</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-5 bg-white dark:bg-[#1a2632] rounded-xl border border-[#dbe0e6] dark:border-slate-700 shadow-sm">
+                            <div class="size-12 bg-purple-50 dark:bg-purple-900/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-purple-600 text-2xl">upload_file</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-[#111418] dark:text-white mb-1">إدارة المستندات</h3>
+                                <p class="text-sm text-[#617589] dark:text-slate-400">رفع وتحديث المستندات بسهولة وأمان</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-5 bg-white dark:bg-[#1a2632] rounded-xl border border-[#dbe0e6] dark:border-slate-700 shadow-sm">
+                            <div class="size-12 bg-amber-50 dark:bg-amber-900/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-amber-600 text-2xl">support_agent</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-[#111418] dark:text-white mb-1">دعم فني متواصل</h3>
+                                <p class="text-sm text-[#617589] dark:text-slate-400">فريق الدعم جاهز لمساعدتك في أي وقت</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Illustration -->
+                    <div class="illustration-float pt-8">
+                        <svg viewBox="0 0 500 400" class="w-full max-w-md mx-auto" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Background Circle -->
+                            <circle cx="250" cy="200" r="180" fill="#f0f9ff" opacity="0.5"/>
+                            
+                            <!-- Medical Cross -->
+                            <g transform="translate(200, 150)">
+                                <rect x="35" y="0" width="30" height="100" fill="#137fec" rx="5"/>
+                                <rect x="0" y="35" width="100" height="30" fill="#137fec" rx="5"/>
+                                <circle cx="50" cy="50" r="15" fill="white" opacity="0.3"/>
+                            </g>
+                            
+                            <!-- Stethoscope -->
+                            <g transform="translate(100, 100)">
+                                <path d="M 50 50 Q 30 70, 50 90 T 50 130" stroke="#0a5bb8" stroke-width="8" fill="none" stroke-linecap="round"/>
+                                <circle cx="50" cy="140" r="20" fill="#0a5bb8"/>
+                                <circle cx="50" cy="140" r="12" fill="#137fec"/>
+                                <circle cx="50" cy="50" r="15" fill="#137fec"/>
+                                <circle cx="50" cy="50" r="8" fill="white"/>
+                            </g>
+                            
+                            <!-- Document/Clipboard -->
+                            <g transform="translate(320, 120)">
+                                <rect x="0" y="0" width="80" height="100" fill="white" stroke="#137fec" stroke-width="3" rx="5"/>
+                                <rect x="25" y="-10" width="30" height="15" fill="#137fec" rx="3"/>
+                                <line x1="15" y1="25" x2="65" y2="25" stroke="#dbe0e6" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="15" y1="40" x2="65" y2="40" stroke="#dbe0e6" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="15" y1="55" x2="50" y2="55" stroke="#dbe0e6" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="65" cy="80" r="8" fill="#10b981"/>
+                                <path d="M 62 80 L 64 82 L 68 77" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                            </g>
+                            
+                            <!-- Floating Particles -->
+                            <circle cx="80" cy="80" r="4" fill="#137fec" opacity="0.6">
+                                <animate attributeName="cy" values="80;60;80" dur="3s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="420" cy="100" r="5" fill="#10b981" opacity="0.6">
+                                <animate attributeName="cy" values="100;80;100" dur="4s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="150" cy="320" r="3" fill="#137fec" opacity="0.6">
+                                <animate attributeName="cy" values="320;300;320" dur="3.5s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="380" cy="280" r="4" fill="#0a5bb8" opacity="0.6">
+                                <animate attributeName="cy" values="280;260;280" dur="4.5s" repeatCount="indefinite"/>
+                            </circle>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Login Form -->
+            <div>
+                <div class="bg-white dark:bg-[#1a2632] rounded-2xl shadow-2xl border border-[#dbe0e6] dark:border-slate-700 p-8 lg:p-12">
+                    <!-- Form Header -->
+                    <div class="mb-8">
+                        <h2 class="text-3xl font-bold text-[#111418] dark:text-white mb-3">
+                            تسجيل الدخول إلى المنصة
+                        </h2>
+                        <p class="text-[#617589] dark:text-slate-400 leading-relaxed">
+                            أدخل بيانات الدخول الخاصة بك للوصول إلى حسابك ومتابعة طلب الإشراف الأكاديمي.
+                        </p>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form id="loginForm" class="space-y-6">
+                        <!-- Email Field -->
+                        <div>
+                            <label class="block text-sm font-medium text-[#111418] dark:text-white mb-2">
+                                البريد الإلكتروني
+                            </label>
+                            <div class="relative">
+                                <span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-[#617589] dark:text-slate-400 text-xl">
+                                    email
+                                </span>
+                                <input 
+                                    type="email" 
+                                    required 
+                                    class="w-full pr-12 pl-4 py-3.5 rounded-lg border-2 border-[#dbe0e6] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#111418] dark:text-white transition-all"
+                                    placeholder="example@email.com"
+                                />
+                            </div>
+                        </div>
+
+                        <!-- Password Field -->
+                        <div>
+                            <label class="block text-sm font-medium text-[#111418] dark:text-white mb-2">
+                                كلمة المرور
+                            </label>
+                            <div class="relative">
+                                <span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-[#617589] dark:text-slate-400 text-xl">
+                                    lock
+                                </span>
+                                <input 
+                                    type="password" 
+                                    id="passwordInput"
+                                    required 
+                                    class="w-full pr-12 pl-12 py-3.5 rounded-lg border-2 border-[#dbe0e6] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#111418] dark:text-white transition-all"
+                                    placeholder="••••••••"
+                                />
+                                <button 
+                                    type="button"
+                                    id="togglePassword"
+                                    class="password-toggle absolute left-4 top-1/2 -translate-y-1/2 text-[#617589] dark:text-slate-400 hover:text-primary transition-colors"
+                                >
+                                    <span class="material-symbols-outlined text-xl">visibility_off</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Remember Me & Forgot Password -->
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input 
+                                    type="checkbox" 
+                                    class="w-4 h-4 text-primary border-[#dbe0e6] dark:border-slate-700 rounded focus:ring-2 focus:ring-primary/20"
+                                />
+                                <span class="text-sm text-[#617589] dark:text-slate-400">تذكرني</span>
+                            </label>
+                            <a href="#" class="text-sm text-primary hover:text-primary/80 font-medium transition-colors">
+                                نسيت كلمة المرور؟
+                            </a>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button 
+                            type="submit"
+                            class="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-lg bg-primary text-white font-bold text-base hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
+                        >
+                            <span class="material-symbols-outlined">login</span>
+                            تسجيل الدخول
+                        </button>
+
+                        <!-- Divider -->
+                        <div class="relative">
+                            <div class="absolute inset-0 flex items-center">
+                                <div class="w-full border-t border-[#dbe0e6] dark:border-slate-700"></div>
+                            </div>
+                            <div class="relative flex justify-center text-sm">
+                                <span class="px-4 bg-white dark:bg-[#1a2632] text-[#617589] dark:text-slate-400">أو</span>
+                            </div>
+                        </div>
+
+                        <!-- Create Account Section -->
+                        <div class="text-center">
+                            <p class="text-[#617589] dark:text-slate-400 mb-4">
+                                ليس لديك حساب بعد؟
+                            </p>
+                            <a 
+                                href="signup.html" 
+                                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border-2 border-primary text-primary font-bold text-base hover:bg-primary hover:text-white transition-all w-full sm:w-auto"
+                            >
+                                <span class="material-symbols-outlined">person_add</span>
+                                إنشاء حساب جديد
+                            </a>
+                        </div>
+                    </form>
+
+                    <!-- Additional Links -->
+                    <div class="mt-8 pt-6 border-t border-[#dbe0e6] dark:border-slate-700">
+                        <div class="flex flex-wrap items-center justify-center gap-4 text-sm">
+                            <a href="#" class="text-[#617589] dark:text-slate-400 hover:text-primary transition-colors">
+                                مساعدة
+                            </a>
+                            <span class="text-[#dbe0e6] dark:text-slate-700">•</span>
+                            <a href="#" class="text-[#617589] dark:text-slate-400 hover:text-primary transition-colors">
+                                سياسة الخصوصية
+                            </a>
+                            <span class="text-[#dbe0e6] dark:text-slate-700">•</span>
+                            <a href="#" class="text-[#617589] dark:text-slate-400 hover:text-primary transition-colors">
+                                الشروط والأحكام
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Notice -->
+                <div class="mt-6 bg-green-50 dark:bg-green-900/20 rounded-xl p-4 border border-green-200 dark:border-green-800">
+                    <div class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-green-600 text-xl">verified_user</span>
+                        <div class="text-sm">
+                            <p class="font-medium text-[#111418] dark:text-white mb-1">تسجيل دخول آمن ومشفّر</p>
+                            <p class="text-[#617589] dark:text-slate-400">جميع بياناتك محمية بأحدث معايير الأمان العالمية</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Footer Note -->
+<footer class="bg-white dark:bg-[#1a2632] border-t border-[#dbe0e6] dark:border-slate-700 py-6">
+    <div class="container mx-auto px-6 lg:px-8">
+        <p class="text-center text-sm text-[#617589] dark:text-slate-400">
+            © 2024 مركز المستقبل للتدريب الصحي. جميع الحقوق محفوظة.
+        </p>
+    </div>
+</footer>
+
+<script>
+    // Password Toggle Functionality
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('passwordInput');
+    const toggleIcon = togglePassword.querySelector('.material-symbols-outlined');
+
+    togglePassword.addEventListener('click', function() {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        
+        // Toggle icon
+        if (type === 'password') {
+            toggleIcon.textContent = 'visibility_off';
+        } else {
+            toggleIcon.textContent = 'visibility';
+        }
+    });
+
+    // Form Submission
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form values
+        const email = this.querySelector('input[type="email"]').value;
+        const password = passwordInput.value;
+        
+        // Basic validation
+        if (email && password) {
+            // Show loading state
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalContent = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> جاري تسجيل الدخول...';
+            submitBtn.disabled = true;
+            
+            // Simulate login process (replace with actual API call)
+            setTimeout(() => {
+                // Success message
+                alert('تم تسجيل الدخول بنجاح!');
+                
+                // Redirect to dashboard (replace with actual redirect)
+                // window.location.href = 'dashboard.html';
+                
+                // Reset button
+                submitBtn.innerHTML = originalContent;
+                submitBtn.disabled = false;
+            }, 1500);
+        }
+    });
+
+    // Add focus effects to inputs
+    const inputs = document.querySelectorAll('input[type="email"], input[type="password"]');
+    inputs.forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.querySelector('.material-symbols-outlined').style.color = '#137fec';
+        });
+        
+        input.addEventListener('blur', function() {
+            if (!this.value) {
+                this.parentElement.querySelector('.material-symbols-outlined').style.color = '';
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
